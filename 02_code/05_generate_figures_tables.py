@@ -96,7 +96,7 @@ def save_fig(fig, stem: str):
         (jpg_path, {"pil_kwargs": {"quality": 95}}),
     ]:
         tmp = FIG_DIR / f".tmp_{p.name}"
-        fig.savefig(tmp, dpi=300, bbox_inches="tight", pad_inches=0.06, facecolor="white", **kw)
+        fig.savefig(tmp, dpi=300, bbox_inches="tight", pad_inches=0.12, facecolor="white", **kw)
         for _ in range(5):
             try:
                 os.replace(tmp, p)
@@ -108,12 +108,30 @@ def save_fig(fig, stem: str):
     return str(png_path)
 
 
-def add_basemap_and_chrome(ax, bounds_3857, title, scale_km=10, add_basemap=True, zoom=11, title_fs=10.5):
+def style_legend_top(leg):
+    """Ensure legend renders strictly above all map boundaries with opaque crisp frame."""
+    leg.set_zorder(20)
+    fr = leg.get_frame()
+    fr.set_facecolor("white")
+    fr.set_edgecolor("#333333")
+    fr.set_alpha(0.98)
+    fr.set_linewidth(0.8)
+    return leg
+
+
+def add_basemap_and_chrome(
+    ax, bounds_3857, title, scale_km=10, add_basemap=True, zoom=11, title_fs=10.5,
+    right_pad_frac=0.04, bottom_pad_frac=0.045
+):
     minx, miny, maxx, maxy = bounds_3857
-    pad_x = (maxx - minx) * 0.04
-    pad_y = (maxy - miny) * 0.045
-    ax.set_xlim(minx - pad_x, maxx + pad_x)
-    ax.set_ylim(miny - pad_y, maxy + pad_y)
+    dx0 = maxx - minx
+    dy0 = maxy - miny
+    pad_l = dx0 * 0.04
+    pad_r = dx0 * right_pad_frac
+    pad_b = dy0 * bottom_pad_frac
+    pad_t = dy0 * 0.045
+    ax.set_xlim(minx - pad_l, maxx + pad_r)
+    ax.set_ylim(miny - pad_b, maxy + pad_t)
     ax.set_aspect("equal", adjustable="box")
 
     if add_basemap:
@@ -122,7 +140,7 @@ def add_basemap_and_chrome(ax, bounds_3857, title, scale_km=10, add_basemap=True
         except Exception:
             ax.set_facecolor("#F6F3EC")
 
-    ax.set_title(title, pad=4, fontsize=title_fs, fontweight="bold", color="#000000")
+    ax.set_title(title, pad=8, fontsize=title_fs, fontweight="bold", color="#000000")
     ax.set_xticks([])
     ax.set_yticks([])
     for sp in ax.spines.values():
@@ -130,26 +148,26 @@ def add_basemap_and_chrome(ax, bounds_3857, title, scale_km=10, add_basemap=True
         sp.set_edgecolor("#000000")
         sp.set_linewidth(0.85)
 
-    dx = (maxx + pad_x) - (minx - pad_x)
-    dy = (maxy + pad_y) - (miny - pad_y)
+    dx = (maxx + pad_r) - (minx - pad_l)
+    dy = (maxy + pad_t) - (miny - pad_b)
     ax.annotate(
         "N",
-        xy=(maxx + pad_x - 0.055 * dx, maxy + pad_y - 0.045 * dy),
-        xytext=(maxx + pad_x - 0.055 * dx, maxy + pad_y - 0.145 * dy),
+        xy=(maxx + pad_r - 0.055 * dx, maxy + pad_t - 0.045 * dy),
+        xytext=(maxx + pad_r - 0.055 * dx, maxy + pad_t - 0.145 * dy),
         arrowprops=dict(facecolor="#000000", width=2.0, headwidth=6.5, headlength=6.5),
-        ha="center", va="center", fontsize=9.0, fontweight="bold", color="#000000",
-        bbox=dict(boxstyle="round,pad=0.10", facecolor="white", edgecolor="none", alpha=0.85),
+        ha="center", va="center", fontsize=9.0, fontweight="bold", color="#000000", zorder=18,
+        bbox=dict(boxstyle="round,pad=0.10", facecolor="white", edgecolor="none", alpha=0.88),
     )
     sb_len = (scale_km * 1000.0) / np.cos(np.deg2rad(30.05))
-    x0 = minx - pad_x + 0.035 * dx
-    y0 = miny - pad_y + 0.045 * dy
-    ax.plot([x0, x0 + sb_len], [y0, y0], color="#000000", linewidth=2.2)
-    ax.plot([x0, x0], [y0 - 0.012 * dy, y0 + 0.012 * dy], color="#000000", linewidth=1.3)
-    ax.plot([x0 + sb_len, x0 + sb_len], [y0 - 0.012 * dy, y0 + 0.012 * dy], color="#000000", linewidth=1.3)
+    x0 = minx - pad_l + 0.035 * dx
+    y0 = miny - pad_b + 0.045 * dy
+    ax.plot([x0, x0 + sb_len], [y0, y0], color="#000000", linewidth=2.2, zorder=18)
+    ax.plot([x0, x0], [y0 - 0.012 * dy, y0 + 0.012 * dy], color="#000000", linewidth=1.3, zorder=18)
+    ax.plot([x0 + sb_len, x0 + sb_len], [y0 - 0.012 * dy, y0 + 0.012 * dy], color="#000000", linewidth=1.3, zorder=18)
     ax.text(
         x0 + sb_len / 2.0, y0 + 0.018 * dy, f"{scale_km} km",
-        ha="center", va="bottom", fontsize=8.0, fontweight="bold", color="#000000",
-        bbox=dict(boxstyle="round,pad=0.08", facecolor="white", edgecolor="none", alpha=0.85),
+        ha="center", va="bottom", fontsize=8.0, fontweight="bold", color="#000000", zorder=18,
+        bbox=dict(boxstyle="round,pad=0.08", facecolor="white", edgecolor="none", alpha=0.88),
     )
 
 
@@ -209,7 +227,7 @@ def make_fig1(egypt_wgs, bound_wgs, districts_3857, bound_3857, full_3857, svi_3
     ax0.set_ylim(21.6, 32.0)
     ax0.set_aspect("equal", adjustable="box")
     ax0.set_facecolor("#DCEBF7")
-    ax0.set_title("(a) Location of Greater Cairo in Egypt", pad=4, fontsize=10.5, fontweight="bold")
+    ax0.set_title("(a) Location of Greater Cairo in Egypt", pad=8, fontsize=10.5, fontweight="bold")
     ax0.set_xticks([26, 28, 30, 32, 34, 36])
     ax0.set_xticklabels([f"{x}°E" for x in [26, 28, 30, 32, 34, 36]], fontsize=8.0)
     ax0.set_yticks([22, 24, 26, 28, 30, 32])
@@ -233,19 +251,21 @@ def make_fig1(egypt_wgs, bound_wgs, districts_3857, bound_3857, full_3857, svi_3
         mpatches.Patch(facecolor="#EFECE4", edgecolor="#666666", label="Egypt Governorates (GADM 4.1)"),
         plt.Line2D([0], [0], color="#3B82C4", lw=1.3, label="Nile River"),
     ]
-    ax0.legend(handles=h_eg, loc="lower right", fontsize=7.5, frameon=True, facecolor="white", edgecolor="#000000", framealpha=0.95)
+    style_legend_top(ax0.legend(handles=h_eg, loc="lower right", fontsize=7.5, frameon=True))
 
-    # Panel (b): 9 Greater Cairo Administrative Districts (Dotted internal + Solid outer + Boxed Legend)
+    # Panel (b): 9 Greater Cairo Administrative Districts (Expanded right/bottom pad for clean legend)
     ax1 = fig.add_subplot(gs[0, 1])
     districts_3857.plot(ax=ax1, column="district", cmap="Set2", edgecolor="none", alpha=0.72)
-    plot_dotted_and_outer_boundaries(ax1, districts_3857, bound_3857, inner_lw=1.1, outer_lw=1.5)
+    plot_dotted_and_outer_boundaries(ax1, districts_3857, bound_3857)
     plot_district_numbers(ax1, districts_3857, fontsize=10.0)
-    add_basemap_and_chrome(ax1, bounds, "(b) Greater Cairo Administrative Districts (9 Districts)", scale_km=10)
-    # Integrated boxed district legend inside Panel (b)
+    add_basemap_and_chrome(
+        ax1, bounds, "(b) Greater Cairo Administrative Districts (9 Districts)",
+        scale_km=10, right_pad_frac=0.22, bottom_pad_frac=0.10
+    )
     dist_lines = "\n".join([f"{int(r['dist_id'])}: {r['district'].replace('_', ' ')}" for _, r in districts_3857.sort_values("dist_id").iterrows()])
-    ax1.text(0.985, 0.03, dist_lines, transform=ax1.transAxes, ha="right", va="bottom",
-             fontsize=7.3, fontweight="bold", color="#000000", linespacing=1.22,
-             bbox=dict(boxstyle="round,pad=0.35", facecolor="white", edgecolor="#000000", lw=0.8, alpha=0.94))
+    ax1.text(0.985, 0.025, dist_lines, transform=ax1.transAxes, ha="right", va="bottom",
+             fontsize=7.3, fontweight="bold", color="#000000", linespacing=1.22, zorder=20,
+             bbox=dict(boxstyle="round,pad=0.35", facecolor="white", edgecolor="#333333", lw=0.8, alpha=0.98))
 
     # Panel (c): Local Climate Zones (500 m Clipped Grid)
     ax2 = fig.add_subplot(gs[1, 0])
@@ -257,10 +277,13 @@ def make_fig1(egypt_wgs, bound_wgs, districts_3857, bound_3857, full_3857, svi_3
     }
     lcz_order = [k for k in lcz_palette if k in full_3857["LCZ"].unique()]
     full_3857.plot(ax=ax2, color=full_3857["LCZ"].map(lcz_palette).fillna("#CCCCCC"), edgecolor="#666666", linewidth=0.10, alpha=0.92)
-    plot_dotted_and_outer_boundaries(ax2, districts_3857, bound_3857, inner_lw=0.95, outer_lw=1.4)
+    plot_dotted_and_outer_boundaries(ax2, districts_3857, bound_3857)
     handles = [mpatches.Patch(color=lcz_palette[k], label=k.replace("_", " ")) for k in lcz_order]
-    ax2.legend(handles=handles, loc="lower right", fontsize=6.9, frameon=True, facecolor="white", edgecolor="#000000", framealpha=0.94)
-    add_basemap_and_chrome(ax2, bounds, "(c) Local Climate Zones (500 m Clipped Grid)", scale_km=10)
+    style_legend_top(ax2.legend(handles=handles, loc="lower right", fontsize=6.9, frameon=True))
+    add_basemap_and_chrome(
+        ax2, bounds, "(c) Local Climate Zones (500 m Clipped Grid)",
+        scale_km=10, right_pad_frac=0.22, bottom_pad_frac=0.10
+    )
 
     # Panel (d): Uniform Road Network & Street-View Sampling
     ax3 = fig.add_subplot(gs[1, 1])
@@ -278,11 +301,14 @@ def make_fig1(egypt_wgs, bound_wgs, districts_3857, bound_3857, full_3857, svi_3
     h3 = [
         mpatches.Patch(facecolor="#E8F5E9", edgecolor="#4CAF50", label=f"Active Urban Grid (n = {len(active_cells):,})"),
         mpatches.Patch(facecolor="#F2F2F2", edgecolor="#888888", hatch="///", label="Desert/Water NoData"),
-        plt.Line2D([0], [0], color="#4A4A4A", lw=0.9, label="Overture/OSM Road Network"),
+        plt.Line2D([0], [0], color="#555555", lw=0.9, label="Overture/OSM Road Network"),
         plt.Line2D([0], [0], marker="o", color="w", markerfacecolor="#D55E00", markersize=5, label=f"SegFormer SVI (n = {len(svi_3857):,})"),
     ]
-    ax3.legend(handles=h3, loc="lower right", fontsize=7.0, frameon=True, facecolor="white", edgecolor="#000000", framealpha=0.94)
-    add_basemap_and_chrome(ax3, bounds, "(d) Uniform Road Network & Street-View Sampling", scale_km=10)
+    style_legend_top(ax3.legend(handles=h3, loc="lower right", fontsize=7.0, frameon=True))
+    add_basemap_and_chrome(
+        ax3, bounds, "(d) Uniform Road Network & Street-View Sampling",
+        scale_km=10, right_pad_frac=0.22, bottom_pad_frac=0.10
+    )
 
     return save_fig(fig, "Fig1_Study_Area_LCZ_SVI")
 
@@ -384,24 +410,24 @@ def make_fig3(full_lisa_3857, districts_3857, bound_3857):
 
     ax = axes[0, 1]
     full_lisa_3857.plot(ax=ax, color=full_lisa_3857["LISA_LST_summer"].map(lisa_colors).fillna("#E6E6E6"), edgecolor="#666666", linewidth=0.10, alpha=0.92)
-    plot_dotted_and_outer_boundaries(ax, districts_3857, bound_3857, inner_lw=1.0, outer_lw=1.4)
+    plot_dotted_and_outer_boundaries(ax, districts_3857, bound_3857)
     handles = [mpatches.Patch(color=c, label=k) for k, c in lisa_colors.items()]
-    ax.legend(handles=handles, loc="lower right", fontsize=7.6, frameon=True, facecolor="white", edgecolor="#000000", framealpha=0.94)
-    add_basemap_and_chrome(ax, bounds, "(b) Summer Peak LST LISA Clusters (p < 0.05)", scale_km=10)
+    style_legend_top(ax.legend(handles=handles, loc="lower right", fontsize=7.6, frameon=True))
+    add_basemap_and_chrome(ax, bounds, "(b) Summer Peak LST LISA Clusters (p < 0.05)", scale_km=10, right_pad_frac=0.16, bottom_pad_frac=0.08)
 
     ax = axes[1, 0]
     vmin_w, vmax_w = float(full_lisa_3857["LST_winter"].min()), float(full_lisa_3857["LST_winter"].max())
     full_lisa_3857.plot(ax=ax, column="LST_winter", cmap="RdYlBu_r", vmin=vmin_w, vmax=vmax_w, alpha=0.92, edgecolor="#666666", linewidth=0.10)
-    plot_dotted_and_outer_boundaries(ax, districts_3857, bound_3857, inner_lw=1.0, outer_lw=1.4)
+    plot_dotted_and_outer_boundaries(ax, districts_3857, bound_3857)
     plot_district_numbers(ax, districts_3857, fontsize=10.0)
     add_basemap_and_chrome(ax, bounds, "(c) Winter Baseline LST (Dec 2024–Feb 2025)", scale_km=10)
     add_matched_colorbar(fig, ax, plt.cm.ScalarMappable(cmap="RdYlBu_r", norm=plt.Normalize(vmin=vmin_w, vmax=vmax_w)), label="Winter LST (°C)")
 
     ax = axes[1, 1]
     full_lisa_3857.plot(ax=ax, color=full_lisa_3857["LISA_LST_winter"].map(lisa_colors).fillna("#E6E6E6"), edgecolor="#666666", linewidth=0.10, alpha=0.92)
-    plot_dotted_and_outer_boundaries(ax, districts_3857, bound_3857, inner_lw=1.0, outer_lw=1.4)
-    ax.legend(handles=handles, loc="lower right", fontsize=7.6, frameon=True, facecolor="white", edgecolor="#000000", framealpha=0.94)
-    add_basemap_and_chrome(ax, bounds, "(d) Winter Baseline LST LISA Clusters (p < 0.05)", scale_km=10)
+    plot_dotted_and_outer_boundaries(ax, districts_3857, bound_3857)
+    style_legend_top(ax.legend(handles=handles, loc="lower right", fontsize=7.6, frameon=True))
+    add_basemap_and_chrome(ax, bounds, "(d) Winter Baseline LST LISA Clusters (p < 0.05)", scale_km=10, right_pad_frac=0.16, bottom_pad_frac=0.08)
 
     fig.text(0.5, 0.01, district_footer_text(districts_3857), ha="center", va="bottom", fontsize=9.0, fontweight="bold")
     return save_fig(fig, "Fig3_LST_Summer_Winter_LISA")
@@ -467,12 +493,12 @@ def make_fig5(mgwr_3857, nodata_3857, districts_3857, bound_3857):
         if len(nodata_3857) > 0:
             nodata_3857.plot(ax=ax, facecolor="#F5F5F5", edgecolor="#999999", hatch="///", linewidth=0.2, alpha=0.85)
         mgwr_3857.plot(ax=ax, color=mgwr_3857[col].map(typ_colors), edgecolor="#555555", linewidth=0.12, alpha=0.92)
-        plot_dotted_and_outer_boundaries(ax, districts_3857, bound_3857, inner_lw=1.0, outer_lw=1.4)
+        plot_dotted_and_outer_boundaries(ax, districts_3857, bound_3857)
         plot_district_numbers(ax, districts_3857, fontsize=10.0)
         handles = [mpatches.Patch(color=c, label=k) for k, c in typ_colors.items()]
         handles.append(mpatches.Patch(facecolor="#F5F5F5", edgecolor="#888888", hatch="///", label="NoData (Desert/Water)"))
-        ax.legend(handles=handles, loc="lower right", fontsize=7.4, frameon=True, facecolor="white", edgecolor="#000000", framealpha=0.94)
-        add_basemap_and_chrome(ax, bounds, title, scale_km=10)
+        style_legend_top(ax.legend(handles=handles, loc="lower right", fontsize=7.4, frameon=True))
+        add_basemap_and_chrome(ax, bounds, title, scale_km=10, right_pad_frac=0.18, bottom_pad_frac=0.09)
 
     fig.text(0.5, 0.015, district_footer_text(districts_3857), ha="center", va="bottom", fontsize=9.0, fontweight="bold")
     return save_fig(fig, "Fig5_Bivariate_Typology_LST_NDVI_GVI")
@@ -518,11 +544,11 @@ def make_fig7(mgwr_3857, nodata_3857, districts_3857, bound_3857):
         if len(nodata_3857) > 0:
             nodata_3857.plot(ax=ax, facecolor="#F5F5F5", edgecolor="#999999", hatch="///", linewidth=0.2, alpha=0.85)
         mgwr_3857.plot(ax=ax, column=col, cmap="YlOrRd", vmin=vmin, vmax=vmax, edgecolor="#555555", linewidth=0.12, alpha=0.93)
-        plot_dotted_and_outer_boundaries(ax, districts_3857, bound_3857, inner_lw=1.0, outer_lw=1.4)
+        plot_dotted_and_outer_boundaries(ax, districts_3857, bound_3857)
         plot_district_numbers(ax, districts_3857, fontsize=10.0)
         h_nd = [mpatches.Patch(facecolor="#F5F5F5", edgecolor="#888888", hatch="///", label="NoData (Desert/Water)")]
-        ax.legend(handles=h_nd, loc="lower right", fontsize=7.5, frameon=True, facecolor="white", edgecolor="#000000", framealpha=0.94)
-        add_basemap_and_chrome(ax, bounds, title, scale_km=10)
+        style_legend_top(ax.legend(handles=h_nd, loc="lower right", fontsize=7.5, frameon=True))
+        add_basemap_and_chrome(ax, bounds, title, scale_km=10, right_pad_frac=0.10, bottom_pad_frac=0.08)
         add_matched_colorbar(fig, ax, plt.cm.ScalarMappable(cmap="YlOrRd", norm=plt.Normalize(vmin=vmin, vmax=vmax)), label="Local R²", size="3.5%", pad=0.04)
 
     fig.text(0.5, 0.015, district_footer_text(districts_3857), ha="center", va="bottom", fontsize=9.0, fontweight="bold")
