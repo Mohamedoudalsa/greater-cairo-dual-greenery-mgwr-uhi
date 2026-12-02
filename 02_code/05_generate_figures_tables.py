@@ -89,7 +89,12 @@ NILE_DAMIETTA_WGS84 = LineString([
 def save_fig(fig, stem: str):
     png_path = FIG_DIR / f"{stem}.png"
     tif_path = FIG_DIR / f"{stem}.tif"
-    for p, kw in [(png_path, {}), (tif_path, {"pil_kwargs": {"compression": "tiff_lzw"}})]:
+    jpg_path = FIG_DIR / f"{stem}.jpg"
+    for p, kw in [
+        (png_path, {}),
+        (tif_path, {"pil_kwargs": {"compression": "tiff_lzw"}}),
+        (jpg_path, {"pil_kwargs": {"quality": 95}}),
+    ]:
         tmp = FIG_DIR / f".tmp_{p.name}"
         fig.savefig(tmp, dpi=300, bbox_inches="tight", pad_inches=0.06, facecolor="white", **kw)
         for _ in range(5):
@@ -99,7 +104,7 @@ def save_fig(fig, stem: str):
             except OSError:
                 time.sleep(0.4)
     plt.close(fig)
-    print(f"  Saved {png_path.name} & {tif_path.name}", flush=True)
+    print(f"  Saved {png_path.name}, {tif_path.name} & {jpg_path.name}", flush=True)
     return str(png_path)
 
 
@@ -148,10 +153,16 @@ def add_basemap_and_chrome(ax, bounds_3857, title, scale_km=10, add_basemap=True
     )
 
 
-def plot_dotted_and_outer_boundaries(ax, districts_3857, bound_3857, inner_lw=1.1, outer_lw=1.5):
-    """Plot crisp dotted internal district boundaries and a clean solid outer metropolitan border."""
-    districts_3857.boundary.plot(ax=ax, color="#1A1A1A", linewidth=inner_lw, linestyle=(0, (2, 2)))
-    bound_3857.boundary.plot(ax=ax, color="#000000", linewidth=outer_lw, linestyle="-")
+def plot_dotted_and_outer_boundaries(ax, districts_3857, bound_3857, inner_lw=0.65, outer_lw=1.0):
+    """Plot crisp thin dotted internal district borders (zorder=6) and solid outer perimeter (zorder=7)."""
+    districts_3857.plot(
+        ax=ax, facecolor="none", edgecolor="#222222",
+        linestyle=(0, (1.5, 2.0)), linewidth=inner_lw, zorder=6
+    )
+    bound_3857.plot(
+        ax=ax, facecolor="none", edgecolor="#000000",
+        linestyle="-", linewidth=outer_lw, zorder=7
+    )
 
 
 def add_matched_colorbar(fig, ax, mappable, label="", size="3.5%", pad=0.04, fontsize=8.5):
@@ -260,10 +271,10 @@ def make_fig1(egypt_wgs, bound_wgs, districts_3857, bound_3857, full_3857, svi_3
     if len(nodata_cells) > 0:
         nodata_cells.plot(ax=ax3, facecolor="#F2F2F2", edgecolor="#AAAAAA", hatch="///", linewidth=0.2, alpha=0.72)
     if roads_3857 is not None and len(roads_3857) > 0:
-        roads_3857.plot(ax=ax3, color="#4A4A4A", linewidth=0.35, alpha=0.75)
+        roads_3857.plot(ax=ax3, color="#555555", linewidth=0.30, alpha=0.70, zorder=4)
     if len(svi_3857) > 0:
-        svi_3857.plot(ax=ax3, color="#D55E00", markersize=3.2, alpha=0.88)
-    plot_dotted_and_outer_boundaries(ax3, districts_3857, bound_3857, inner_lw=0.95, outer_lw=1.4)
+        svi_3857.plot(ax=ax3, color="#D55E00", markersize=3.2, alpha=0.88, zorder=5)
+    plot_dotted_and_outer_boundaries(ax3, districts_3857, bound_3857)
     h3 = [
         mpatches.Patch(facecolor="#E8F5E9", edgecolor="#4CAF50", label=f"Active Urban Grid (n = {len(active_cells):,})"),
         mpatches.Patch(facecolor="#F2F2F2", edgecolor="#888888", hatch="///", label="Desert/Water NoData"),
@@ -556,8 +567,7 @@ def make_fig8(mgwr_3857, nodata_3857, districts_3857, bound_3857, mgwr_tbl):
         else:
             mgwr_3857.plot(ax=ax, column=beta_col, cmap="RdBu_r", norm=norm, edgecolor="#555555", linewidth=0.18, alpha=0.55)
 
-        districts_3857.boundary.plot(ax=ax, color="#000000", linewidth=0.7, linestyle=":")
-        bound_3857.boundary.plot(ax=ax, color="#000000", linewidth=1.1, linestyle="-")
+        plot_dotted_and_outer_boundaries(ax, districts_3857, bound_3857, inner_lw=0.65, outer_lw=1.0)
 
         lbl = f"({chr(97 + i)}) {ind}  [bw = {bw}, μ = {mean_b:+.3f}, sig = {pct_s:.0f}%]"
         add_basemap_and_chrome(ax, bounds, lbl, scale_km=10, add_basemap=True, zoom=10, title_fs=9.2)

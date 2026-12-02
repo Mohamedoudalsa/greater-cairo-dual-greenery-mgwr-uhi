@@ -935,7 +935,119 @@
         "omml_equations": 6,
         "verified_apa7_refs": 62
       }
+    },
+    {
+      "timestamp_utc": "2026-12-02T22:09:11.515734+00:00",
+      "step": "05_generate_figures_tables_v4_precision",
+      "status": "SUCCESS",
+      "details": {
+        "figures": [
+          "D:\\ouda\\future research\\Reserach Group Egypt\\Project 7\\03_figures\\Fig1_Study_Area_LCZ_SVI.png",
+          "D:\\ouda\\future research\\Reserach Group Egypt\\Project 7\\03_figures\\Fig2_Methodological_Workflow.png",
+          "D:\\ouda\\future research\\Reserach Group Egypt\\Project 7\\03_figures\\Fig3_LST_Summer_Winter_LISA.png",
+          "D:\\ouda\\future research\\Reserach Group Egypt\\Project 7\\03_figures\\Fig4_NDVI_GVI_Disparities_Districts_LCZ.png",
+          "D:\\ouda\\future research\\Reserach Group Egypt\\Project 7\\03_figures\\Fig5_Bivariate_Typology_LST_NDVI_GVI.png",
+          "D:\\ouda\\future research\\Reserach Group Egypt\\Project 7\\03_figures\\Fig6_Correlation_Heatmap_VIF.png",
+          "D:\\ouda\\future research\\Reserach Group Egypt\\Project 7\\03_figures\\Fig7_Local_R2_GWR_vs_MGWR.png",
+          "D:\\ouda\\future research\\Reserach Group Egypt\\Project 7\\03_figures\\Fig8_MGWR_Spatial_Coefficients_Bandwidths.png"
+        ],
+        "tables_docx": "D:\\ouda\\future research\\Reserach Group Egypt\\Project 7\\04_tables\\All_Tables_Formatted.docx"
+      }
+    },
+    {
+      "timestamp_utc": "2026-12-02T22:10:12.350689+00:00",
+      "step": "06_build_manuscript_v3_q1_apa7_omml",
+      "status": "SUCCESS",
+      "details": {
+        "abstract_words": 216,
+        "introduction_words": 577,
+        "discussion_words": 511,
+        "conclusions_words": 511,
+        "verified_apa7_references": 62,
+        "native_omml_equations": 6,
+        "font_enforced": "Times New Roman (#000000)"
+      }
+    },
+    {
+      "timestamp_utc": "2026-12-02T22:10:13.078320+00:00",
+      "step": "07_verify_submission_v3_q1_audit",
+      "status": "SUCCESS",
+      "details": {
+        "checks": [
+          {
+            "item": "6 ESRI Shapefile subdirectories (EPSG:32636)",
+            "passed": true,
+            "info": "10 .shp files"
+          },
+          {
+            "item": "Publication figures (8 x 300 DPI PNG & TIFF)",
+            "passed": true,
+            "info": "PNG=8, TIF=8"
+          },
+          {
+            "item": "100% on-topic Crossref references (>= 50, 0 off-topic)",
+            "passed": true,
+            "info": "n=62, off-topic=0"
+          },
+          {
+            "item": "Strict APA 7th alphabetical reference ordering",
+            "passed": true,
+            "info": "Alphabetical"
+          },
+          {
+            "item": "Abstract word count strictly <= 230 words",
+            "passed": true,
+            "info": "216 words"
+          },
+          {
+            "item": "Introduction word count ~600 words (575–625)",
+            "passed": true,
+            "info": "577 words"
+          },
+          {
+            "item": "Discussion word count ~500 words (475–525)",
+            "passed": true,
+            "info": "511 words"
+          },
+          {
+            "item": "Conclusions word count ~500 words (475–525)",
+            "passed": true,
+            "info": "511 words"
+          },
+          {
+            "item": "APA 7th in-text citations (zero [1] numeric brackets)",
+            "passed": true,
+            "info": "bracket_cites=0"
+          },
+          {
+            "item": "Universal Times New Roman across all DOCX files",
+            "passed": true,
+            "info": "non-TNR runs=0"
+          },
+          {
+            "item": "Strictly black (#000000) text across all DOCX files",
+            "passed": true,
+            "info": "non-black runs=0"
+          },
+          {
+            "item": "Native Word OMML equations (Eqs. 1–6 in both DOCX)",
+            "passed": true,
+            "info": "Named=6, Anon=6"
+          },
+          {
+            "item": "Anonymized manuscript free of author identifiers",
+            "passed": true,
+            "info": "Zero leaks"
+          }
+        ],
+        "abstract_words": 216,
+        "introduction_words": 577,
+        "discussion_words": 511,
+        "conclusions_words": 511,
+        "omml_equations": 6,
+        "verified_apa7_refs": 62
+      }
     }
   ],
-  "last_updated_utc": "2026-12-02T21:50:59.678148+00:00"
+  "last_updated_utc": "2026-12-02T22:10:13.078320+00:00"
 }
