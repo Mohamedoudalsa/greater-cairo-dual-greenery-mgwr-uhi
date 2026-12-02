@@ -1,0 +1,1081 @@
+[
+  {
+    "key": "Aboelnour2018_01003",
+    "doi": "10.4236/jgis.2018.101003",
+    "authors": [
+      "Aboelnour, M.",
+      "Engel, B. A."
+    ],
+    "first_author": "Aboelnour",
+    "year": 2018,
+    "title": "Application of Remote Sensing Techniques and Geographic Information Systems to Analyze Land Surface Temperature in Response to Land Use/Land Cover Change in Greater Cairo Region, Egypt",
+    "journal": "Journal of Geographic Information System",
+    "volume": "10",
+    "issue": "01",
+    "page": "57-88"
+  },
+  {
+    "key": "Aikoh2023_27845",
+    "doi": "10.1016/j.ufug.2023.127845",
+    "authors": [
+      "Aikoh, T.",
+      "Homma, R.",
+      "Abe, Y."
+    ],
+    "first_author": "Aikoh",
+    "year": 2023,
+    "title": "Comparing conventional manual measurement of the green view index with modern automatic methods using google street view and semantic segmentation",
+    "journal": "Urban Forestry &amp; Urban Greening",
+    "volume": "80",
+    "issue": "",
+    "page": "127845"
+  },
+  {
+    "key": "Anselin1995_0338x",
+    "doi": "10.1111/j.1538-4632.1995.tb00338.x",
+    "authors": [
+      "Anselin, L."
+    ],
+    "first_author": "Anselin",
+    "year": 1995,
+    "title": "Local Indicators of Spatial Association—LISA",
+    "journal": "Geographical Analysis",
+    "volume": "27",
+    "issue": "2",
+    "page": "93-115"
+  },
+  {
+    "key": "Biljecki2021_04217",
+    "doi": "10.1016/j.landurbplan.2021.104217",
+    "authors": [
+      "Biljecki, F.",
+      "Ito, K."
+    ],
+    "first_author": "Biljecki",
+    "year": 2021,
+    "title": "Street view imagery in urban analytics and GIS: A review",
+    "journal": "Landscape and Urban Planning",
+    "volume": "215",
+    "issue": "",
+    "page": "104217"
+  },
+  {
+    "key": "Brunsdon1996_0936x",
+    "doi": "10.1111/j.1538-4632.1996.tb00936.x",
+    "authors": [
+      "Brunsdon, C.",
+      "Fotheringham, A. S.",
+      "Charlton, M. E."
+    ],
+    "first_author": "Brunsdon",
+    "year": 1996,
+    "title": "Geographically Weighted Regression: A Method for Exploring Spatial Nonstationarity",
+    "journal": "Geographical Analysis",
+    "volume": "28",
+    "issue": "4",
+    "page": "281-298"
+  },
+  {
+    "key": "Burnham2004_68644",
+    "doi": "10.1177/0049124104268644",
+    "authors": [
+      "Burnham, K. P.",
+      "Anderson, D. R."
+    ],
+    "first_author": "Burnham",
+    "year": 2004,
+    "title": "Multimodel Inference",
+    "journal": "Sociological Methods &amp; Research",
+    "volume": "33",
+    "issue": "2",
+    "page": "261-304"
+  },
+  {
+    "key": "Che2024_72024",
+    "doi": "10.5194/essd-16-5357-2024",
+    "authors": [
+      "Che, Y.",
+      "Li, X.",
+      "Liu, X.",
+      "Wang, Y.",
+      "Liao, W.",
+      "Zheng, X.",
+      "Zhang, X.",
+      "Xu, X.",
+      "Shi, Q.",
+      "Zhu, J.",
+      "Zhang, H.",
+      "Yuan, H.",
+      "Dai, Y."
+    ],
+    "first_author": "Che",
+    "year": 2024,
+    "title": "3D-GloBFP: the first global three-dimensional building footprint dataset",
+    "journal": "Earth System Science Data",
+    "volume": "16",
+    "issue": "11",
+    "page": "5357-5374"
+  },
+  {
+    "key": "Chen2023_10884",
+    "doi": "10.1016/j.buildenv.2023.110884",
+    "authors": [
+      "Chen, K.",
+      "Tian, M.",
+      "Zhang, J.",
+      "Xu, X.",
+      "Yuan, L."
+    ],
+    "first_author": "Chen",
+    "year": 2023,
+    "title": "Evaluating the seasonal effects of building form and street view indicators on street-level land surface temperature using random forest regression",
+    "journal": "Building and Environment",
+    "volume": "245",
+    "issue": "",
+    "page": "110884"
+  },
+  {
+    "key": "Chiang2023_04679",
+    "doi": "10.1016/j.landurbplan.2022.104679",
+    "authors": [
+      "Chiang, Y. C.",
+      "Liu, H. H.",
+      "Li, D.",
+      "Ho, L. C."
+    ],
+    "first_author": "Chiang",
+    "year": 2023,
+    "title": "Quantification through deep learning of sky view factor and greenery on urban streets during hot and cool seasons",
+    "journal": "Landscape and Urban Planning",
+    "volume": "232",
+    "issue": "",
+    "page": "104679"
+  },
+  {
+    "key": "Cordts2016_16350",
+    "doi": "10.1109/cvpr.2016.350",
+    "authors": [
+      "Cordts, M.",
+      "Omran, M.",
+      "Ramos, S.",
+      "Rehfeld, T.",
+      "Enzweiler, M.",
+      "Benenson, R.",
+      "Franke, U.",
+      "Roth, S.",
+      "Schiele, B."
+    ],
+    "first_author": "Cordts",
+    "year": 2016,
+    "title": "The Cityscapes Dataset for Semantic Urban Scene Understanding",
+    "journal": "2016 IEEE Conference on Computer Vision and Pattern Recognition (CVPR)",
+    "volume": "",
+    "issue": "",
+    "page": "3213-3223"
+  },
+  {
+    "key": "DelaSota2019_09004",
+    "doi": "10.1016/j.ufug.2018.09.004",
+    "authors": [
+      "De la Sota, C.",
+      "Ruffato-Ferreira, V.",
+      "Ruiz-García, L.",
+      "Alvarez, S."
+    ],
+    "first_author": "De la Sota",
+    "year": 2019,
+    "title": "Urban green infrastructure as a strategy of climate change mitigation. A case study in northern Spain",
+    "journal": "Urban Forestry &amp; Urban Greening",
+    "volume": "40",
+    "issue": "",
+    "page": "145-151"
+  },
+  {
+    "key": "Deng2023_10133",
+    "doi": "10.1016/j.buildenv.2023.110133",
+    "authors": [
+      "Deng, X.",
+      "Nie, W.",
+      "Li, X.",
+      "Wu, J.",
+      "Yin, Z.",
+      "Han, J.",
+      "Pan, H.",
+      "Lam, C. K. C."
+    ],
+    "first_author": "Deng",
+    "year": 2023,
+    "title": "Influence of built environment on outdoor thermal comfort: A comparative study of new and old urban blocks in Guangzhou",
+    "journal": "Building and Environment",
+    "volume": "234",
+    "issue": "",
+    "page": "110133"
+  },
+  {
+    "key": "Effat2014_10011",
+    "doi": "10.1016/j.uclim.2014.10.011",
+    "authors": [
+      "Effat, H. A.",
+      "Hassan, O. A. K."
+    ],
+    "first_author": "Effat",
+    "year": 2014,
+    "title": "Change detection of urban heat islands and some related parameters using multi-temporal Landsat images; a case study for Cairo city, Egypt",
+    "journal": "Urban Climate",
+    "volume": "10",
+    "issue": "",
+    "page": "171-188"
+  },
+  {
+    "key": "ElHattab2018_08008",
+    "doi": "10.1016/j.ejrs.2017.08.008",
+    "authors": [
+      "El-Hattab, M.",
+      "S.M., A.",
+      "G.E., L."
+    ],
+    "first_author": "El-Hattab",
+    "year": 2018,
+    "title": "Monitoring and assessment of urban heat islands over the Southern region of Cairo Governorate, Egypt",
+    "journal": "The Egyptian Journal of Remote Sensing and Space Science",
+    "volume": "21",
+    "issue": "3",
+    "page": "311-323"
+  },
+  {
+    "key": "Ermida2020_91471",
+    "doi": "10.3390/rs12091471",
+    "authors": [
+      "Ermida, S. L.",
+      "Soares, P.",
+      "Mantas, V.",
+      "Göttsche, F. M.",
+      "Trigo, I. F."
+    ],
+    "first_author": "Ermida",
+    "year": 2020,
+    "title": "Google Earth Engine Open-Source Code for Land Surface Temperature Estimation from the Landsat Series",
+    "journal": "Remote Sensing",
+    "volume": "12",
+    "issue": "9",
+    "page": "1471"
+  },
+  {
+    "key": "Feng2016_09019",
+    "doi": "10.1016/j.buildenv.2015.09.019",
+    "authors": [
+      "Feng, X.",
+      "Myint, S. W."
+    ],
+    "first_author": "Feng",
+    "year": 2016,
+    "title": "Exploring the effect of neighboring land cover pattern on land surface temperature of central building objects",
+    "journal": "Building and Environment",
+    "volume": "95",
+    "issue": "",
+    "page": "346-354"
+  },
+  {
+    "key": "Fotheringham2017_52480",
+    "doi": "10.1080/24694452.2017.1352480",
+    "authors": [
+      "Fotheringham, A. S.",
+      "Yang, W.",
+      "Kang, W."
+    ],
+    "first_author": "Fotheringham",
+    "year": 2017,
+    "title": "Multiscale Geographically Weighted Regression (MGWR)",
+    "journal": "Annals of the American Association of Geographers",
+    "volume": "107",
+    "issue": "6",
+    "page": "1247-1265"
+  },
+  {
+    "key": "Galal2020_07222",
+    "doi": "10.1016/j.buildenv.2020.107222",
+    "authors": [
+      "Galal, O. M.",
+      "Sailor, D. J.",
+      "Mahmoud, H."
+    ],
+    "first_author": "Galal",
+    "year": 2020,
+    "title": "The impact of urban form on outdoor thermal comfort in hot arid environments during daylight hours, case study: New Aswan",
+    "journal": "Building and Environment",
+    "volume": "184",
+    "issue": "",
+    "page": "107222"
+  },
+  {
+    "key": "Getis2007_04005",
+    "doi": "10.1016/j.regsciurbeco.2007.04.005",
+    "authors": [
+      "Getis, A."
+    ],
+    "first_author": "Getis",
+    "year": 2007,
+    "title": "Reflections on spatial autocorrelation",
+    "journal": "Regional Science and Urban Economics",
+    "volume": "37",
+    "issue": "4",
+    "page": "491-496"
+  },
+  {
+    "key": "Guo2020_02443",
+    "doi": "10.1016/j.scs.2020.102443",
+    "authors": [
+      "Guo, A.",
+      "Yang, J.",
+      "Sun, W.",
+      "Xiao, X.",
+      "Xia Cecilia, J.",
+      "Jin, C.",
+      "Li, X."
+    ],
+    "first_author": "Guo",
+    "year": 2020,
+    "title": "Impact of urban morphology and landscape characteristics on spatiotemporal heterogeneity of land surface temperature",
+    "journal": "Sustainable Cities and Society",
+    "volume": "63",
+    "issue": "",
+    "page": "102443"
+  },
+  {
+    "key": "Hereher2017_61077",
+    "doi": "10.1080/10106049.2016.1161077",
+    "authors": [
+      "Hereher, M. E."
+    ],
+    "first_author": "Hereher",
+    "year": 2017,
+    "title": "Retrieving spatial variations of land surface temperatures from satellite data–Cairo region, Egypt",
+    "journal": "Geocarto International",
+    "volume": "32",
+    "issue": "5",
+    "page": "556-568"
+  },
+  {
+    "key": "Huang2025_79048",
+    "doi": "10.1038/s41598-025-07904-8",
+    "authors": [
+      "Huang, Z.",
+      "Duan, L.",
+      "Xu, Y.",
+      "Yang, S.",
+      "Lin, Z.",
+      "Yue, H.",
+      "Yang, J."
+    ],
+    "first_author": "Huang",
+    "year": 2025,
+    "title": "Exploring the influence of urban green space and urban morphology on urban heat Islands using street view and satellite imagery",
+    "journal": "Scientific Reports",
+    "volume": "15",
+    "issue": "1",
+    "page": "23759"
+  },
+  {
+    "key": "Kashki2021_00832",
+    "doi": "10.1016/j.uclim.2021.100832",
+    "authors": [
+      "Kashki, A.",
+      "Karami, M.",
+      "Zandi, R.",
+      "Roki, Z."
+    ],
+    "first_author": "Kashki",
+    "year": 2021,
+    "title": "Evaluation of the effect of geographical parameters on the formation of the land surface temperature by applying OLS and GWR, A case study Shiraz City, Iran",
+    "journal": "Urban Climate",
+    "volume": "37",
+    "issue": "",
+    "page": "100832"
+  },
+  {
+    "key": "Kianmehr2023_04619",
+    "doi": "10.1016/j.scs.2023.104619",
+    "authors": [
+      "Kianmehr, A.",
+      "Lim, T. C.",
+      "Li, X."
+    ],
+    "first_author": "Kianmehr",
+    "year": 2023,
+    "title": "Comparison of different spatial temperature data sources and resolutions for use in understanding intra-urban heat variation",
+    "journal": "Sustainable Cities and Society",
+    "volume": "96",
+    "issue": "",
+    "page": "104619"
+  },
+  {
+    "key": "Koch2020_26843",
+    "doi": "10.1016/j.ufug.2020.126843",
+    "authors": [
+      "Koch, K.",
+      "Ysebaert, T.",
+      "Denys, S.",
+      "Samson, R."
+    ],
+    "first_author": "Koch",
+    "year": 2020,
+    "title": "Urban heat stress mitigation potential of green walls: A review",
+    "journal": "Urban Forestry &amp; Urban Greening",
+    "volume": "55",
+    "issue": "",
+    "page": "126843"
+  },
+  {
+    "key": "Kong2017_01018",
+    "doi": "10.1016/j.scs.2017.01.018",
+    "authors": [
+      "Kong, L.",
+      "Lau, K. K. L.",
+      "Yuan, C.",
+      "Chen, Y.",
+      "Xu, Y.",
+      "Ren, C.",
+      "Ng, E."
+    ],
+    "first_author": "Kong",
+    "year": 2017,
+    "title": "Regulation of outdoor thermal comfort by trees in Hong Kong",
+    "journal": "Sustainable Cities and Society",
+    "volume": "31",
+    "issue": "",
+    "page": "12-25"
+  },
+  {
+    "key": "Kumakoshi2020_87434",
+    "doi": "10.3390/su12187434",
+    "authors": [
+      "Kumakoshi, Y.",
+      "Chan, S. Y.",
+      "Koizumi, H.",
+      "Li, X.",
+      "Yoshimura, Y."
+    ],
+    "first_author": "Kumakoshi",
+    "year": 2020,
+    "title": "Standardized Green View Index and Quantification of Different Metrics of Urban Green Vegetation",
+    "journal": "Sustainability",
+    "volume": "12",
+    "issue": "18",
+    "page": "7434"
+  },
+  {
+    "key": "Lazzarini2013_11007",
+    "doi": "10.1016/j.rse.2012.11.007",
+    "authors": [
+      "Lazzarini, M.",
+      "Marpu, P. R.",
+      "Ghedira, H."
+    ],
+    "first_author": "Lazzarini",
+    "year": 2013,
+    "title": "Temperature-land cover interactions: The inversion of urban heat island phenomenon in desert city areas",
+    "journal": "Remote Sensing of Environment",
+    "volume": "130",
+    "issue": "",
+    "page": "136-152"
+  },
+  {
+    "key": "Li2013_12008",
+    "doi": "10.1016/j.rse.2012.12.008",
+    "authors": [
+      "Li, Z. L.",
+      "Tang, B. H.",
+      "Wu, H.",
+      "Ren, H.",
+      "Yan, G.",
+      "Wan, Z.",
+      "Trigo, I. F.",
+      "Sobrino, J. A."
+    ],
+    "first_author": "Li",
+    "year": 2013,
+    "title": "Satellite-derived land surface temperature: Current status and perspectives",
+    "journal": "Remote Sensing of Environment",
+    "volume": "131",
+    "issue": "",
+    "page": "14-37"
+  },
+  {
+    "key": "Li2015_06006",
+    "doi": "10.1016/j.ufug.2015.06.006",
+    "authors": [
+      "Li, X.",
+      "Zhang, C.",
+      "Li, W.",
+      "Ricard, R.",
+      "Meng, Q.",
+      "Zhang, W."
+    ],
+    "first_author": "Li",
+    "year": 2015,
+    "title": "Assessing street-level urban greenery using Google Street View and a modified green view index",
+    "journal": "Urban Forestry &amp; Urban Greening",
+    "volume": "14",
+    "issue": "3",
+    "page": "675-685"
+  },
+  {
+    "key": "Li2021_03146",
+    "doi": "10.1016/j.scs.2021.103146",
+    "authors": [
+      "Li, Y.",
+      "Zhou, B.",
+      "Glockmann, M.",
+      "Kropp, J. P.",
+      "Rybski, D."
+    ],
+    "first_author": "Li",
+    "year": 2021,
+    "title": "Context sensitivity of surface urban heat island at the local and regional scales",
+    "journal": "Sustainable Cities and Society",
+    "volume": "74",
+    "issue": "",
+    "page": "103146"
+  },
+  {
+    "key": "Li2022_31272",
+    "doi": "10.3390/ijerph19031272",
+    "authors": [
+      "Li, B.",
+      "Xing, H.",
+      "Cao, D.",
+      "Yang, G.",
+      "Zhang, H."
+    ],
+    "first_author": "Li",
+    "year": 2022,
+    "title": "Exploring the Effects of Roadside Vegetation on the Urban Thermal Environment Using Street View Images",
+    "journal": "International Journal of Environmental Research and Public Health",
+    "volume": "19",
+    "issue": "3",
+    "page": "1272"
+  },
+  {
+    "key": "Luo2023_10035",
+    "doi": "10.1016/j.buildenv.2023.110035",
+    "authors": [
+      "Luo, P.",
+      "Yu, B.",
+      "Li, P.",
+      "Liang, P.",
+      "Liang, Y.",
+      "Yang, L."
+    ],
+    "first_author": "Luo",
+    "year": 2023,
+    "title": "How 2D and 3D built environments impact urban surface temperature under extreme heat: A study in Chengdu, China",
+    "journal": "Building and Environment",
+    "volume": "231",
+    "issue": "",
+    "page": "110035"
+  },
+  {
+    "key": "Mahmoud2011_06025",
+    "doi": "10.1016/j.buildenv.2011.06.025",
+    "authors": [
+      "Mahmoud, A. H. A."
+    ],
+    "first_author": "Mahmoud",
+    "year": 2011,
+    "title": "Analysis of the microclimatic and human comfort conditions in an urban park in hot and arid regions",
+    "journal": "Building and Environment",
+    "volume": "46",
+    "issue": "12",
+    "page": "2641-2656"
+  },
+  {
+    "key": "Martinez2022_07665",
+    "doi": "10.2139/ssrn.4207665",
+    "authors": [
+      "Martinez, A. D. L. I.",
+      "Labib, S."
+    ],
+    "first_author": "Martinez",
+    "year": 2022,
+    "title": "Demystifying Normalized Difference Vegetation Index (NDVI) for Greenness Exposure Assessments and Policy Interventions in Urban Greening",
+    "journal": "SSRN Electronic Journal",
+    "volume": "",
+    "issue": "",
+    "page": ""
+  },
+  {
+    "key": "McFEETERS1996_48714",
+    "doi": "10.1080/01431169608948714",
+    "authors": [
+      "McFEETERS, S. K."
+    ],
+    "first_author": "McFEETERS",
+    "year": 1996,
+    "title": "The use of the Normalized Difference Water Index (NDWI) in the delineation of open water features",
+    "journal": "International Journal of Remote Sensing",
+    "volume": "17",
+    "issue": "7",
+    "page": "1425-1432"
+  },
+  {
+    "key": "Middel2014_11004",
+    "doi": "10.1016/j.landurbplan.2013.11.004",
+    "authors": [
+      "Middel, A.",
+      "Häb, K.",
+      "Brazel, A. J.",
+      "Martin, C. A.",
+      "Guhathakurta, S."
+    ],
+    "first_author": "Middel",
+    "year": 2014,
+    "title": "Impact of urban form and design on mid-afternoon microclimate in Phoenix Local Climate Zones",
+    "journal": "Landscape and Urban Planning",
+    "volume": "122",
+    "issue": "",
+    "page": "16-28"
+  },
+  {
+    "key": "Middel2018_05004",
+    "doi": "10.1016/j.uclim.2018.05.004",
+    "authors": [
+      "Middel, A.",
+      "Lukasczyk, J.",
+      "Maciejewski, R.",
+      "Demuzere, M.",
+      "Roth, M."
+    ],
+    "first_author": "Middel",
+    "year": 2018,
+    "title": "Sky View Factor footprints for urban climate modeling",
+    "journal": "Urban Climate",
+    "volume": "25",
+    "issue": "",
+    "page": "120-134"
+  },
+  {
+    "key": "Nassar2014_02005",
+    "doi": "10.1016/j.compenvurbsys.2014.02.005",
+    "authors": [
+      "Nassar, A. K.",
+      "Alan Blackburn, G.",
+      "Duncan Whyatt, J."
+    ],
+    "first_author": "Nassar",
+    "year": 2014,
+    "title": "Developing the desert: The pace and process of urban growth in Dubai",
+    "journal": "Computers, Environment and Urban Systems",
+    "volume": "45",
+    "issue": "",
+    "page": "50-62"
+  },
+  {
+    "key": "Oke1982_45502",
+    "doi": "10.1002/qj.49710845502",
+    "authors": [
+      "Oke, T. R."
+    ],
+    "first_author": "Oke",
+    "year": 1982,
+    "title": "The energetic basis of the urban heat island",
+    "journal": "Quarterly Journal of the Royal Meteorological Society",
+    "volume": "108",
+    "issue": "455",
+    "page": "1-24"
+  },
+  {
+    "key": "Oshan2019_60269",
+    "doi": "10.3390/ijgi8060269",
+    "authors": [
+      "Oshan, T.",
+      "Li, Z.",
+      "Kang, W.",
+      "Wolf, L.",
+      "Fotheringham, A."
+    ],
+    "first_author": "Oshan",
+    "year": 2019,
+    "title": "mgwr: A Python Implementation of Multiscale Geographically Weighted Regression for Investigating Process Spatial Heterogeneity and Scale",
+    "journal": "ISPRS International Journal of Geo-Information",
+    "volume": "8",
+    "issue": "6",
+    "page": "269"
+  },
+  {
+    "key": "Phinn2002_14998",
+    "doi": "10.1080/01431160110114998",
+    "authors": [
+      "Phinn, S.",
+      "Stanford, M.",
+      "Scarth, P.",
+      "Murray, A. T.",
+      "Shyy, P. T."
+    ],
+    "first_author": "Phinn",
+    "year": 2002,
+    "title": "Monitoring the composition of urban environments based on the vegetation-impervious surface-soil (VIS) model by subpixel analysis techniques",
+    "journal": "International Journal of Remote Sensing",
+    "volume": "23",
+    "issue": "20",
+    "page": "4131-4153"
+  },
+  {
+    "key": "Rasul2017_20038",
+    "doi": "10.3390/land6020038",
+    "authors": [
+      "Rasul, A.",
+      "Balzter, H.",
+      "Smith, C.",
+      "Remedios, J.",
+      "Adamu, B.",
+      "Sobrino, J.",
+      "Srivanit, M.",
+      "Weng, Q."
+    ],
+    "first_author": "Rasul",
+    "year": 2017,
+    "title": "A Review on Remote Sensing of Urban Heat and Cool Islands",
+    "journal": "Land",
+    "volume": "6",
+    "issue": "2",
+    "page": "38"
+  },
+  {
+    "key": "RotemMindali2015_11023",
+    "doi": "10.1016/j.apgeog.2014.11.023",
+    "authors": [
+      "Rotem-Mindali, O.",
+      "Michael, Y.",
+      "Helman, D.",
+      "Lensky, I. M."
+    ],
+    "first_author": "Rotem-Mindali",
+    "year": 2015,
+    "title": "The role of local land-use on the urban heat island effect of Tel Aviv as assessed from satellite remote sensing",
+    "journal": "Applied Geography",
+    "volume": "56",
+    "issue": "",
+    "page": "145-153"
+  },
+  {
+    "key": "Roy2020_00593",
+    "doi": "10.1016/j.uclim.2020.100593",
+    "authors": [
+      "Roy, S.",
+      "Pandit, S.",
+      "Eva, E. A.",
+      "Bagmar, M. S. H.",
+      "Papia, M.",
+      "Banik, L.",
+      "Dube, T.",
+      "Rahman, F.",
+      "Razi, M. A."
+    ],
+    "first_author": "Roy",
+    "year": 2020,
+    "title": "Examining the nexus between land surface temperature and urban growth in Chattogram Metropolitan Area of Bangladesh using long term Landsat series data",
+    "journal": "Urban Climate",
+    "volume": "32",
+    "issue": "",
+    "page": "100593"
+  },
+  {
+    "key": "Salem2019_10004",
+    "doi": "10.3390/infrastructures4010004",
+    "authors": [
+      "Salem, M.",
+      "Tsurusaki, N.",
+      "Divigalpitiya, P."
+    ],
+    "first_author": "Salem",
+    "year": 2019,
+    "title": "Analyzing the Driving Factors Causing Urban Expansion in the Peri-Urban Areas Using Logistic Regression: A Case Study of the Greater Cairo Region",
+    "journal": "Infrastructures",
+    "volume": "4",
+    "issue": "1",
+    "page": "4"
+  },
+  {
+    "key": "Sharma2021_00751",
+    "doi": "10.1016/j.uclim.2020.100751",
+    "authors": [
+      "Sharma, R.",
+      "Pradhan, L.",
+      "Kumari, M.",
+      "Bhattacharya, P."
+    ],
+    "first_author": "Sharma",
+    "year": 2021,
+    "title": "Assessing urban heat islands and thermal comfort in Noida City using geospatial technology",
+    "journal": "Urban Climate",
+    "volume": "35",
+    "issue": "",
+    "page": "100751"
+  },
+  {
+    "key": "Song2021_03159",
+    "doi": "10.1016/j.scs.2021.103159",
+    "authors": [
+      "Song, J.",
+      "Yu, H.",
+      "Lu, Y."
+    ],
+    "first_author": "Song",
+    "year": 2021,
+    "title": "Spatial-scale dependent risk factors of heat-related mortality: A multiscale geographically weighted regression analysis",
+    "journal": "Sustainable Cities and Society",
+    "volume": "74",
+    "issue": "",
+    "page": "103159"
+  },
+  {
+    "key": "Stewart2012_00191",
+    "doi": "10.1175/bams-d-11-00019.1",
+    "authors": [
+      "Stewart, I. D.",
+      "Oke, T. R."
+    ],
+    "first_author": "Stewart",
+    "year": 2012,
+    "title": "Local Climate Zones for Urban Temperature Studies",
+    "journal": "Bulletin of the American Meteorological Society",
+    "volume": "93",
+    "issue": "12",
+    "page": "1879-1900"
+  },
+  {
+    "key": "Sun2021_93474",
+    "doi": "10.1155/2021/2793474",
+    "authors": [
+      "Sun, L.",
+      "Wang, J.",
+      "Xie, Z.",
+      "Li, R.",
+      "Wu, X.",
+      "Wu, Y."
+    ],
+    "first_author": "Sun",
+    "year": 2021,
+    "title": "Evaluating the Street Greening with the Multiview Data Fusion",
+    "journal": "Journal of Sensors",
+    "volume": "2021",
+    "issue": "1",
+    "page": "2793474"
+  },
+  {
+    "key": "Tong2020_21347",
+    "doi": "10.3390/f11121347",
+    "authors": [
+      "Tong, M.",
+      "She, J.",
+      "Tan, J.",
+      "Li, M.",
+      "Ge, R.",
+      "Gao, Y."
+    ],
+    "first_author": "Tong",
+    "year": 2020,
+    "title": "Evaluating Street Greenery by Multiple Indicators Using Street-Level Imagery and Satellite Images: A Case Study in Nanjing, China",
+    "journal": "Forests",
+    "volume": "11",
+    "issue": "12",
+    "page": "1347"
+  },
+  {
+    "key": "Wei2023_10231",
+    "doi": "10.1016/j.buildenv.2023.110231",
+    "authors": [
+      "Wei, X.",
+      "Guan, F.",
+      "Zhang, X.",
+      "Van de Weghe, N.",
+      "Huang, H."
+    ],
+    "first_author": "Wei",
+    "year": 2023,
+    "title": "Integrating planar and vertical environmental features for modelling land surface temperature based on street view images and land cover data",
+    "journal": "Building and Environment",
+    "volume": "235",
+    "issue": "",
+    "page": "110231"
+  },
+  {
+    "key": "Weng2004_11005",
+    "doi": "10.1016/j.rse.2003.11.005",
+    "authors": [
+      "Weng, Q.",
+      "Lu, D.",
+      "Schubring, J."
+    ],
+    "first_author": "Weng",
+    "year": 2004,
+    "title": "Estimation of land surface temperature–vegetation abundance relationship for urban heat island studies",
+    "journal": "Remote Sensing of Environment",
+    "volume": "89",
+    "issue": "4",
+    "page": "467-483"
+  },
+  {
+    "key": "Yang2010_05010",
+    "doi": "10.1016/j.buildenv.2009.05.010",
+    "authors": [
+      "Yang, F.",
+      "Lau, S. S.",
+      "Qian, F."
+    ],
+    "first_author": "Yang",
+    "year": 2010,
+    "title": "Summertime heat island intensities in three high-rise housing quarters in inner-city Shanghai China: Building layout, density and greenery",
+    "journal": "Building and Environment",
+    "volume": "45",
+    "issue": "1",
+    "page": "115-134"
+  },
+  {
+    "key": "Yang2022_51266",
+    "doi": "10.3390/rs14051266",
+    "authors": [
+      "Yang, L.",
+      "Yu, K.",
+      "Ai, J.",
+      "Liu, Y.",
+      "Yang, W.",
+      "Liu, J."
+    ],
+    "first_author": "Yang",
+    "year": 2022,
+    "title": "Dominant Factors and Spatial Heterogeneity of Land Surface Temperatures in Urban Areas: A Case Study in Fuzhou, China",
+    "journal": "Remote Sensing",
+    "volume": "14",
+    "issue": "5",
+    "page": "1266"
+  },
+  {
+    "key": "Yin2018_03350",
+    "doi": "10.1016/j.scitotenv.2018.03.350",
+    "authors": [
+      "Yin, C.",
+      "Yuan, M.",
+      "Lu, Y.",
+      "Huang, Y.",
+      "Liu, Y."
+    ],
+    "first_author": "Yin",
+    "year": 2018,
+    "title": "Effects of urban form on the urban heat island effect based on spatial regression model",
+    "journal": "Science of The Total Environment",
+    "volume": "634",
+    "issue": "",
+    "page": "696-704"
+  },
+  {
+    "key": "Zha2003_04987",
+    "doi": "10.1080/01431160304987",
+    "authors": [
+      "Zha, Y.",
+      "Gao, J.",
+      "Ni, S."
+    ],
+    "first_author": "Zha",
+    "year": 2003,
+    "title": "Use of normalized difference built-up index in automatically mapping urban areas from TM imagery",
+    "journal": "International Journal of Remote Sensing",
+    "volume": "24",
+    "issue": "3",
+    "page": "583-594"
+  },
+  {
+    "key": "Zhang2023_28028",
+    "doi": "10.1016/j.ufug.2023.128028",
+    "authors": [
+      "Zhang, L.",
+      "Wang, L.",
+      "Wu, J.",
+      "Li, P.",
+      "Dong, J.",
+      "Wang, T."
+    ],
+    "first_author": "Zhang",
+    "year": 2023,
+    "title": "Decoding urban green spaces: Deep learning and google street view measure greening structures",
+    "journal": "Urban Forestry &amp; Urban Greening",
+    "volume": "87",
+    "issue": "",
+    "page": "128028"
+  },
+  {
+    "key": "Zhang2024_11790",
+    "doi": "10.1016/j.buildenv.2024.111790",
+    "authors": [
+      "Zhang, S.",
+      "Yuan, C.",
+      "Ma, B.",
+      "Liu, N.",
+      "Li, W."
+    ],
+    "first_author": "Zhang",
+    "year": 2024,
+    "title": "Coupling effects of building-vegetation-land on seasonal land surface temperature on street-level: A study from a campus in Beijing",
+    "journal": "Building and Environment",
+    "volume": "262",
+    "issue": "",
+    "page": "111790"
+  },
+  {
+    "key": "Zhao2017_17660",
+    "doi": "10.1109/cvpr.2017.660",
+    "authors": [
+      "Zhao, H.",
+      "Shi, J.",
+      "Qi, X.",
+      "Wang, X.",
+      "Jia, J."
+    ],
+    "first_author": "Zhao",
+    "year": 2017,
+    "title": "Pyramid Scene Parsing Network",
+    "journal": "2017 IEEE Conference on Computer Vision and Pattern Recognition (CVPR)",
+    "volume": "",
+    "issue": "",
+    "page": "6230-6239"
+  },
+  {
+    "key": "Zhou2018_10048",
+    "doi": "10.3390/rs11010048",
+    "authors": [
+      "Zhou, D.",
+      "Xiao, J.",
+      "Bonafoni, S.",
+      "Berger, C.",
+      "Deilami, K.",
+      "Zhou, Y.",
+      "Frolking, S.",
+      "Yao, R.",
+      "Qiao, Z.",
+      "Sobrino, J. A."
+    ],
+    "first_author": "Zhou",
+    "year": 2018,
+    "title": "Satellite Remote Sensing of Surface Urban Heat Islands: Progress, Challenges, and Perspectives",
+    "journal": "Remote Sensing",
+    "volume": "11",
+    "issue": "1",
+    "page": "48"
+  },
+  {
+    "key": "nsal2023_11594",
+    "doi": "10.3390/su151511594",
+    "authors": [
+      "Ünsal, Ö.",
+      "Lotfata, A.",
+      "Avcı, S."
+    ],
+    "first_author": "Ünsal",
+    "year": 2023,
+    "title": "Exploring the Relationships between Land Surface Temperature and Its Influencing Determinants Using Local Spatial Modeling",
+    "journal": "Sustainability",
+    "volume": "15",
+    "issue": "15",
+    "page": "11594"
+  }
+]

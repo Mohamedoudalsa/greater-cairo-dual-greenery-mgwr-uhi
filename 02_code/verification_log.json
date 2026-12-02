@@ -1,0 +1,941 @@
+{
+  "project": "Greater Cairo Dual-Perspective UHI MGWR",
+  "created_utc": "2026-12-02T17:03:29.367213+00:00",
+  "entries": [
+    {
+      "timestamp_utc": "2026-12-02T17:03:29.367213+00:00",
+      "step": "01_satellite_lst_ndvi_extraction",
+      "status": "SUCCESS",
+      "details": {
+        "backend": "Microsoft Planetary Computer STAC (USGS Landsat C2 L2)",
+        "gee_authenticated": false,
+        "grid_resolution_m": 500,
+        "total_grid_cells": 3950,
+        "districts": [
+          "Giza_Dokki_Imbaba",
+          "Historic_Downtown",
+          "Maadi_South",
+          "Shubra_North",
+          "Heliopolis_Nozha",
+          "Nasr_City",
+          "New_Cairo_South",
+          "New_Cairo_North"
+        ],
+        "summer_scenes": [
+          "LC08_L2SP_176039_20240817_02_T1",
+          "LC09_L2SP_176039_20240724_02_T1",
+          "LC09_L2SP_176039_20240825_02_T1",
+          "LC09_L2SP_176039_20250727_02_T1",
+          "LC08_L2SP_176039_20250719_02_T1"
+        ],
+        "winter_scenes": [
+          "LC08_L2SP_176039_20250108_02_T1",
+          "LC09_L2SP_176039_20241215_02_T1",
+          "LC09_L2SP_176039_20250217_02_T1",
+          "LC08_L2SP_176039_20241223_02_T1"
+        ],
+        "lst_summer_min_c": 31.99,
+        "lst_summer_mean_c": 46.56,
+        "lst_summer_max_c": 53.89,
+        "lst_winter_min_c": 17.5,
+        "lst_winter_mean_c": 22.42,
+        "lst_winter_max_c": 27.45,
+        "ndvi_summer_mean": 0.1592,
+        "ndvi_summer_min": -0.1566,
+        "ndvi_summer_max": 0.6216,
+        "output_gpkg": "D:\\ouda\\future research\\Reserach Group Egypt\\Project 7\\01_data\\02_processed\\cairo_grid_500m_satellite.gpkg"
+      }
+    },
+    {
+      "timestamp_utc": "2026-12-02T17:08:58.593565+00:00",
+      "step": "fetch_verified_references",
+      "status": "SUCCESS",
+      "details": {
+        "verified_count": 34,
+        "failed_count": 31,
+        "failed_dois": [
+          "10.1016/j.scs.2021.103159",
+          "10.1038/s41598-025-07904-8",
+          "10.1177/0049124104268644",
+          "10.1016/j.regsciurbeco.2007.04.005",
+          "10.1016/j.rse.2012.12.008",
+          "10.1016/j.rse.2012.11.009",
+          "10.1016/j.uclim.2016.05.002",
+          "10.3390/rs11010048",
+          "10.1016/j.rse.2003.11.005",
+          "10.1016/j.scs.2023.104619",
+          "10.1016/j.uclim.2020.100632",
+          "10.1016/j.apgeog.2014.11.023",
+          "10.1016/j.ufug.2015.06.006",
+          "10.1016/j.landurbplan.2013.11.004",
+          "10.1016/j.uclim.2018.04.006",
+          "10.1016/j.ufug.2022.127845",
+          "10.1016/j.ufug.2023.128028",
+          "10.1016/j.landurbplan.2021.104157",
+          "10.1177/2399808318758780",
+          "10.1016/j.landurbplan.2022.104679",
+          "10.1016/j.envres.2023.115155",
+          "10.1016/j.ufug.2018.09.004",
+          "10.1016/j.scs.2020.102443",
+          "10.1016/j.scitotenv.2018.03.329",
+          "10.3390/rs14051266",
+          "10.1016/j.uclim.2020.100751",
+          "10.1016/j.ufug.2020.126843",
+          "10.1016/j.scs.2017.01.018",
+          "10.1080/15481603.2022.2153445",
+          "10.1016/j.ecolind.2019.05.008",
+          "10.1016/j.scs.2024.106024"
+        ],
+        "output_json": "D:\\ouda\\future research\\Reserach Group Egypt\\Project 7\\05_manuscript\\verified_references.json",
+        "output_bib": "D:\\ouda\\future research\\Reserach Group Egypt\\Project 7\\05_manuscript\\references.bib"
+      }
+    },
+    {
+      "timestamp_utc": "2026-12-02T17:10:26.190511+00:00",
+      "step": "fetch_verified_references",
+      "status": "SUCCESS",
+      "details": {
+        "verified_count": 59,
+        "failed_count": 6,
+        "failed_dois": [
+          "10.1016/j.landurbplan.2021.104157",
+          "10.1016/j.ufug.2022.127845",
+          "10.1016/j.envres.2023.115155",
+          "10.1177/2399808318758780",
+          "10.1080/15481603.2022.2153445",
+          "10.1016/j.scs.2024.106024"
+        ],
+        "output_json": "D:\\ouda\\future research\\Reserach Group Egypt\\Project 7\\05_manuscript\\verified_references.json",
+        "output_bib": "D:\\ouda\\future research\\Reserach Group Egypt\\Project 7\\05_manuscript\\references.bib"
+      }
+    },
+    {
+      "timestamp_utc": "2026-12-02T17:15:46.468513+00:00",
+      "step": "02_3d_building_morphology",
+      "status": "SUCCESS",
+      "details": {
+        "source": "Overture Maps Foundation (release 2026-11-18.0, buildings theme via DuckDB S3)",
+        "total_raw_buildings": 582603,
+        "valid_buildings_in_grid": 580193,
+        "explicit_3d_height_count": 3034,
+        "explicit_3d_height_pct": 0.52,
+        "global_median_explicit_height_m": 16.0,
+        "cells_with_buildings": 3643,
+        "BD_mean": 0.1229,
+        "FAR_mean": 0.6687,
+        "BH_mean_built": 14.56,
+        "BV_mean_built": 4171.0,
+        "LCZ_distribution": {
+          "LCZ_5_Open_MidRise": 1261,
+          "LCZ_9_Sparsely_Built": 1125,
+          "LCZ_F_Bare_Desert": 760,
+          "LCZ_6_Open_LowRise": 478,
+          "LCZ_2_Compact_MidRise": 150,
+          "LCZ_D_Green_Agri": 131,
+          "LCZ_3_Compact_LowRise": 24,
+          "LCZ_G_Water_Nile": 21
+        },
+        "output_gpkg": "D:\\ouda\\future research\\Reserach Group Egypt\\Project 7\\01_data\\02_processed\\cairo_grid_500m_buildings.gpkg"
+      }
+    },
+    {
+      "timestamp_utc": "2026-12-02T17:19:57.397885+00:00",
+      "step": "03_streetview_segmentation",
+      "status": "SUCCESS",
+      "details": {
+        "sources": [
+          "KartaView (OpenStreetCam)",
+          "Panoramax",
+          "OpenStreetMap"
+        ],
+        "segmentation_model": "nvidia/segformer-b0-finetuned-cityscapes-512-1024",
+        "osm_50m_sample_points": 0,
+        "raw_geotagged_photos_in_grid": 1661,
+        "segmented_photos_count": 297,
+        "grid_cells_with_svi": 76,
+        "source_breakdown": {
+          "KartaView": 243,
+          "Panoramax": 54
+        },
+        "GVI_mean": 0.0349,
+        "GVI_max": 0.2439,
+        "SVF_mean": 0.4134,
+        "BVF_mean": 0.1502,
+        "ROAD_mean": 0.2431,
+        "SWALK_mean": 0.0245,
+        "WALL_mean": 0.0208,
+        "output_master_gpkg": "D:\\ouda\\future research\\Reserach Group Egypt\\Project 7\\01_data\\02_processed\\cairo_grid_500m_master.gpkg"
+      }
+    },
+    {
+      "timestamp_utc": "2026-12-02T17:22:53.658160+00:00",
+      "step": "03_streetview_segmentation",
+      "status": "SUCCESS",
+      "details": {
+        "sources": [
+          "KartaView (OpenStreetCam)",
+          "Panoramax",
+          "OpenStreetMap"
+        ],
+        "segmentation_model": "nvidia/segformer-b0-finetuned-cityscapes-512-1024",
+        "osm_50m_sample_points": 121831,
+        "raw_geotagged_photos_in_grid": 726,
+        "segmented_photos_count": 221,
+        "grid_cells_with_svi": 59,
+        "source_breakdown": {
+          "KartaView": 167,
+          "Panoramax": 54
+        },
+        "GVI_mean": 0.0292,
+        "GVI_max": 0.2171,
+        "SVF_mean": 0.409,
+        "BVF_mean": 0.1517,
+        "ROAD_mean": 0.2536,
+        "SWALK_mean": 0.0233,
+        "WALL_mean": 0.0213,
+        "output_master_gpkg": "D:\\ouda\\future research\\Reserach Group Egypt\\Project 7\\01_data\\02_processed\\cairo_grid_500m_master.gpkg"
+      }
+    },
+    {
+      "timestamp_utc": "2026-12-02T17:25:25.965021+00:00",
+      "step": "03_streetview_segmentation",
+      "status": "SUCCESS",
+      "details": {
+        "sources": [
+          "KartaView (OpenStreetCam)",
+          "Panoramax",
+          "OpenStreetMap"
+        ],
+        "segmentation_model": "nvidia/segformer-b0-finetuned-cityscapes-512-1024",
+        "osm_50m_sample_points": 121831,
+        "raw_geotagged_photos_in_grid": 1740,
+        "segmented_photos_count": 232,
+        "grid_cells_with_svi": 78,
+        "source_breakdown": {
+          "KartaView": 191,
+          "Panoramax": 41
+        },
+        "GVI_mean": 0.0325,
+        "GVI_max": 0.2439,
+        "SVF_mean": 0.4109,
+        "BVF_mean": 0.1508,
+        "ROAD_mean": 0.245,
+        "SWALK_mean": 0.0243,
+        "WALL_mean": 0.0208,
+        "output_master_gpkg": "D:\\ouda\\future research\\Reserach Group Egypt\\Project 7\\01_data\\02_processed\\cairo_grid_500m_master.gpkg"
+      }
+    },
+    {
+      "timestamp_utc": "2026-12-02T17:28:48.881915+00:00",
+      "step": "04_spatial_econometrics_mgwr",
+      "status": "SUCCESS",
+      "details": {
+        "n_cells_master": 78,
+        "n_cells_full_metro": 3941,
+        "selected_predictors": [
+          "BD",
+          "BH",
+          "BH_SD",
+          "BV",
+          "BV_SD",
+          "GVI",
+          "WALL",
+          "ROAD",
+          "SWALK",
+          "BVF",
+          "NDVI",
+          "dist_nile_m"
+        ],
+        "dropped_collinear_predictors": [
+          [
+            "FAR",
+            64.9
+          ],
+          [
+            "BSI",
+            18.33
+          ],
+          [
+            "SVF",
+            10.65
+          ]
+        ],
+        "morans_i_full_summer_lst": 0.818,
+        "morans_i_full_summer_z": 103.18,
+        "morans_i_master_summer_lst": 0.6769,
+        "bivariate_thresholds": {
+          "LST_summer_median": 46.75,
+          "NDVI_median": 0.1291,
+          "GVI_median": 0.0114
+        },
+        "summer_ols_r2": 0.9004,
+        "summer_ols_aicc": 73.1,
+        "summer_gwr_r2": 0.9344,
+        "summer_gwr_aicc": 78.03,
+        "summer_gwr_bw": 77,
+        "summer_mgwr_r2": 0.9458,
+        "summer_mgwr_adj_r2": 0.9196,
+        "summer_mgwr_aicc": 73.8,
+        "summer_mgwr_rss": 4.23,
+        "winter_mgwr_r2": 0.9219,
+        "winter_mgwr_aicc": 107.72,
+        "output_gpkg": "D:\\ouda\\future research\\Reserach Group Egypt\\Project 7\\01_data\\02_processed\\cairo_grid_500m_mgwr_results.gpkg"
+      }
+    },
+    {
+      "timestamp_utc": "2026-12-02T17:29:49.143443+00:00",
+      "step": "05_generate_figures_tables",
+      "status": "SUCCESS",
+      "details": {
+        "figures_generated": [
+          "D:\\ouda\\future research\\Reserach Group Egypt\\Project 7\\03_figures\\Fig1_Study_Area_LCZ_SVI.png",
+          "D:\\ouda\\future research\\Reserach Group Egypt\\Project 7\\03_figures\\Fig2_Methodological_Workflow.png",
+          "D:\\ouda\\future research\\Reserach Group Egypt\\Project 7\\03_figures\\Fig3_LST_Summer_Winter_LISA.png",
+          "D:\\ouda\\future research\\Reserach Group Egypt\\Project 7\\03_figures\\Fig4_NDVI_GVI_Disparities_Districts_LCZ.png",
+          "D:\\ouda\\future research\\Reserach Group Egypt\\Project 7\\03_figures\\Fig5_Bivariate_Typology_LST_NDVI_GVI.png",
+          "D:\\ouda\\future research\\Reserach Group Egypt\\Project 7\\03_figures\\Fig6_Correlation_Heatmap_VIF.png",
+          "D:\\ouda\\future research\\Reserach Group Egypt\\Project 7\\03_figures\\Fig7_Local_R2_GWR_vs_MGWR.png",
+          "D:\\ouda\\future research\\Reserach Group Egypt\\Project 7\\03_figures\\Fig8_MGWR_Spatial_Coefficients_Bandwidths.png"
+        ],
+        "dpi": 300,
+        "tables_docx": "D:\\ouda\\future research\\Reserach Group Egypt\\Project 7\\04_tables\\All_Tables_Formatted.docx"
+      }
+    },
+    {
+      "timestamp_utc": "2026-12-02T17:36:00.303163+00:00",
+      "step": "06_build_manuscript",
+      "status": "SUCCESS",
+      "details": {
+        "abstract_word_count": 226,
+        "introduction_word_count": 597,
+        "verified_references_count": 59,
+        "named_docx": "D:\\ouda\\future research\\Reserach Group Egypt\\Project 7\\05_manuscript\\named_version\\Manuscript_Greater_Cairo_UHI_MGWR_Named.docx",
+        "anonymized_docx": "D:\\ouda\\future research\\Reserach Group Egypt\\Project 7\\05_manuscript\\anonymized_version\\Manuscript_Greater_Cairo_UHI_MGWR_Anonymized.docx"
+      }
+    },
+    {
+      "timestamp_utc": "2026-12-02T17:37:20.825135+00:00",
+      "step": "07_verify_submission",
+      "status": "PARTIAL",
+      "details": {
+        "checks": [
+          {
+            "item": "Directory architecture (01_data..06_submission_docs)",
+            "passed": true,
+            "info": "8/8"
+          },
+          {
+            "item": "verification_log.json real data extraction audit",
+            "passed": true,
+            "info": "Logged steps: 7"
+          },
+          {
+            "item": "Publication figures (8 x 300 DPI PNG & TIFF)",
+            "passed": true,
+            "info": "PNG=8, TIF=8"
+          },
+          {
+            "item": "Formatted statistical tables (CSV + DOCX)",
+            "passed": true,
+            "info": "CSVs=8, DOCX=True"
+          },
+          {
+            "item": "Crossref API-verified references (>= 50)",
+            "passed": true,
+            "info": "n=59"
+          },
+          {
+            "item": "Abstract word count strictly <= 230 words",
+            "passed": false,
+            "info": "246 words"
+          },
+          {
+            "item": "Introduction word count ~600 words (575-625)",
+            "passed": true,
+            "info": "597 words"
+          },
+          {
+            "item": "Named & Anonymized .docx + .tex exist",
+            "passed": true,
+            "info": "4/4 files"
+          },
+          {
+            "item": "Anonymized manuscript free of author identifiers",
+            "passed": true,
+            "info": "Zero leaks"
+          },
+          {
+            "item": "Submission documents (Cover Letter, Title Page, Declarations)",
+            "passed": true,
+            "info": "3/3"
+          }
+        ],
+        "abstract_words": 246,
+        "introduction_words": 597,
+        "verified_references": 59
+      }
+    },
+    {
+      "timestamp_utc": "2026-12-02T17:48:08.490842+00:00",
+      "step": "01_satellite_lst_ndvi_extraction_v2_real_admin",
+      "status": "SUCCESS",
+      "details": {
+        "admin_boundary_source": "GADM 4.1 Egypt ADM2 (45 official Qisms/Markazes dissolved into 9 districts)",
+        "study_area_km2": 1426.01,
+        "clipped_grid_cells_500m": 5698,
+        "districts": [
+          "Giza_Dokki_Agouza",
+          "Heliopolis_Nozha",
+          "Historic_Downtown",
+          "Imbaba_Warraq",
+          "Maadi_South",
+          "Nasr_City",
+          "New_Cairo",
+          "Shubra_El_Kheima",
+          "Shubra_North_Cairo"
+        ],
+        "gee_auth_status": "RefreshError: ('invalid_grant: Bad Request', {'error': 'invalid_grant', 'error_description': 'Bad Request'})",
+        "satellite_data_source": "USGS Landsat 8/9 C2 L2 (Path 176 Row 039; Planetary Computer STAC mirror due to expired GEE OAuth token)",
+        "summer_scenes": [
+          "LC08_L2SP_176039_20240817_02_T1",
+          "LC09_L2SP_176039_20240724_02_T1",
+          "LC09_L2SP_176039_20240825_02_T1",
+          "LC09_L2SP_176039_20250727_02_T1",
+          "LC08_L2SP_176039_20250719_02_T1"
+        ],
+        "winter_scenes": [
+          "LC08_L2SP_176039_20250108_02_T1",
+          "LC09_L2SP_176039_20241215_02_T1",
+          "LC09_L2SP_176039_20250217_02_T1",
+          "LC08_L2SP_176039_20241223_02_T1"
+        ],
+        "lst_summer_range_c": [
+          32.05,
+          53.56
+        ],
+        "lst_summer_mean_c": 46.56,
+        "lst_winter_range_c": [
+          17.48,
+          27.99
+        ],
+        "lst_winter_mean_c": 22.42,
+        "shapefiles_exported": [
+          "D:\\ouda\\future research\\Reserach Group Egypt\\Project 7\\01_data\\03_shapefiles\\01_Study_Area_Admin_Boundaries\\Greater_Cairo_Districts.shp",
+          "D:\\ouda\\future research\\Reserach Group Egypt\\Project 7\\01_data\\03_shapefiles\\01_Study_Area_Admin_Boundaries\\Greater_Cairo_Boundary.shp",
+          "D:\\ouda\\future research\\Reserach Group Egypt\\Project 7\\01_data\\03_shapefiles\\01_Study_Area_Admin_Boundaries\\Greater_Cairo_Qisms_ADM2.shp"
+        ]
+      }
+    },
+    {
+      "timestamp_utc": "2026-12-02T18:06:41.794562+00:00",
+      "step": "02_3d_building_morphology_v2",
+      "status": "SUCCESS",
+      "details": {
+        "source": "Overture Maps Foundation (release 2026-11-18.0, buildings theme via DuckDB S3)",
+        "total_raw_buildings": 582603,
+        "valid_buildings_in_clipped_grid": 529474,
+        "explicit_3d_height_count": 3034,
+        "explicit_3d_height_pct": 0.52,
+        "cells_with_buildings": 3172,
+        "BD_mean": 0.0791,
+        "BH_mean_built": 15.55,
+        "LCZ_distribution": {
+          "LCZ_F_Bare_Desert": 1962,
+          "LCZ_5_Open_MidRise": 1442,
+          "LCZ_D_Green_Agri": 984,
+          "LCZ_9_Sparsely_Built": 924,
+          "LCZ_6_Open_LowRise": 204,
+          "LCZ_2_Compact_MidRise": 145,
+          "LCZ_G_Water_Nile": 21,
+          "LCZ_3_Compact_LowRise": 16
+        },
+        "shapefiles_exported": [
+          "D:\\ouda\\future research\\Reserach Group Egypt\\Project 7\\01_data\\03_shapefiles\\04_3D_Buildings_and_LCZ\\Greater_Cairo_LCZ_500m.shp",
+          "D:\\ouda\\future research\\Reserach Group Egypt\\Project 7\\01_data\\03_shapefiles\\04_3D_Buildings_and_LCZ\\Overture_3D_Buildings_Sample.shp"
+        ]
+      }
+    },
+    {
+      "timestamp_utc": "2026-12-02T18:07:40.087150+00:00",
+      "step": "03_streetview_segmentation_v2_continuous",
+      "status": "SUCCESS",
+      "details": {
+        "clipped_road_segments": 43396,
+        "osm_50m_sample_points": 112023,
+        "raw_svi_photos_in_clipped_cairo": 1421,
+        "segmented_svi_photos": 284,
+        "cells_svi_observed": 73,
+        "cells_svi_interpolated": 2789,
+        "cells_nodata_desert_water": 2836,
+        "active_urban_regression_cells": 2853,
+        "shapefiles_exported": [
+          "D:\\ouda\\future research\\Reserach Group Egypt\\Project 7\\01_data\\03_shapefiles\\02_Spatial_Analysis_Grid_500m\\Greater_Cairo_Grid_500m.shp",
+          "D:\\ouda\\future research\\Reserach Group Egypt\\Project 7\\01_data\\03_shapefiles\\03_Road_Network_and_Sample_Points\\OSM_Road_Network.shp",
+          "D:\\ouda\\future research\\Reserach Group Egypt\\Project 7\\01_data\\03_shapefiles\\03_Road_Network_and_Sample_Points\\SVI_Sample_Points_50m.shp"
+        ]
+      }
+    },
+    {
+      "timestamp_utc": "2026-12-02T18:53:27.226228+00:00",
+      "step": "04_spatial_econometrics_mgwr_v2",
+      "status": "SUCCESS",
+      "details": {
+        "n_cells_full_metro": 5485,
+        "n_cells_active_urban_mgwr": 2853,
+        "selected_predictors": [
+          "BD",
+          "FAR",
+          "BH",
+          "BH_SD",
+          "BV",
+          "BV_SD",
+          "GVI",
+          "WALL",
+          "ROAD",
+          "SWALK",
+          "SVF",
+          "NDVI",
+          "dist_nile_m",
+          "BSI"
+        ],
+        "dropped_collinear_predictors": [
+          [
+            "BVF",
+            21.21
+          ]
+        ],
+        "morans_i_full_summer_lst": 0.8295,
+        "morans_i_full_summer_z": 123.8,
+        "summer_ols_r2": 0.6516,
+        "summer_ols_aicc": 5118.68,
+        "summer_gwr_r2": 0.9356,
+        "summer_gwr_aicc": 2307.49,
+        "summer_mgwr_r2": 0.8854,
+        "summer_mgwr_adj_r2": 0.8686,
+        "summer_mgwr_aicc": 2753.44,
+        "summer_mgwr_rss": 327.01,
+        "winter_mgwr_r2": 0.7669,
+        "winter_mgwr_aicc": 4786.9,
+        "shapefiles_exported": [
+          "D:\\ouda\\future research\\Reserach Group Egypt\\Project 7\\01_data\\03_shapefiles\\05_Spatial_Autocorrelation_LISA\\LISA_Clusters_Summer_Winter.shp",
+          "D:\\ouda\\future research\\Reserach Group Egypt\\Project 7\\01_data\\03_shapefiles\\06_MGWR_Results_and_Coefficients\\MGWR_Local_Coefficients_500m.shp"
+        ]
+      }
+    },
+    {
+      "timestamp_utc": "2026-12-02T18:58:12.733458+00:00",
+      "step": "05_generate_figures_tables_v2_basemap",
+      "status": "SUCCESS",
+      "details": {
+        "figures": [
+          "D:\\ouda\\future research\\Reserach Group Egypt\\Project 7\\03_figures\\Fig1_Study_Area_LCZ_SVI.png",
+          "D:\\ouda\\future research\\Reserach Group Egypt\\Project 7\\03_figures\\Fig2_Methodological_Workflow.png",
+          "D:\\ouda\\future research\\Reserach Group Egypt\\Project 7\\03_figures\\Fig3_LST_Summer_Winter_LISA.png",
+          "D:\\ouda\\future research\\Reserach Group Egypt\\Project 7\\03_figures\\Fig4_NDVI_GVI_Disparities_Districts_LCZ.png",
+          "D:\\ouda\\future research\\Reserach Group Egypt\\Project 7\\03_figures\\Fig5_Bivariate_Typology_LST_NDVI_GVI.png",
+          "D:\\ouda\\future research\\Reserach Group Egypt\\Project 7\\03_figures\\Fig6_Correlation_Heatmap_VIF.png",
+          "D:\\ouda\\future research\\Reserach Group Egypt\\Project 7\\03_figures\\Fig7_Local_R2_GWR_vs_MGWR.png",
+          "D:\\ouda\\future research\\Reserach Group Egypt\\Project 7\\03_figures\\Fig8_MGWR_Spatial_Coefficients_Bandwidths.png"
+        ],
+        "tables_docx": "D:\\ouda\\future research\\Reserach Group Egypt\\Project 7\\04_tables\\All_Tables_Formatted.docx"
+      }
+    },
+    {
+      "timestamp_utc": "2026-12-02T18:58:59.491294+00:00",
+      "step": "06_build_manuscript_v2",
+      "status": "SUCCESS",
+      "details": {
+        "abstract_word_count": 216,
+        "introduction_word_count": 597,
+        "verified_references_count": 59
+      }
+    },
+    {
+      "timestamp_utc": "2026-12-02T18:58:59.855891+00:00",
+      "step": "07_verify_submission",
+      "status": "SUCCESS",
+      "details": {
+        "checks": [
+          {
+            "item": "Directory architecture (01_data..06_submission_docs)",
+            "passed": true,
+            "info": "8/8"
+          },
+          {
+            "item": "verification_log.json real data extraction audit",
+            "passed": true,
+            "info": "Logged steps: 13"
+          },
+          {
+            "item": "Publication figures (8 x 300 DPI PNG & TIFF)",
+            "passed": true,
+            "info": "PNG=8, TIF=8"
+          },
+          {
+            "item": "Formatted statistical tables (CSV + DOCX)",
+            "passed": true,
+            "info": "CSVs=8, DOCX=True"
+          },
+          {
+            "item": "Crossref API-verified references (>= 50)",
+            "passed": true,
+            "info": "n=59"
+          },
+          {
+            "item": "Abstract word count strictly <= 230 words",
+            "passed": true,
+            "info": "216 words"
+          },
+          {
+            "item": "Introduction word count ~600 words (575-625)",
+            "passed": true,
+            "info": "597 words"
+          },
+          {
+            "item": "Named & Anonymized .docx + .tex exist",
+            "passed": true,
+            "info": "4/4 files"
+          },
+          {
+            "item": "Anonymized manuscript free of author identifiers",
+            "passed": true,
+            "info": "Zero leaks"
+          },
+          {
+            "item": "Submission documents (Cover Letter, Title Page, Declarations)",
+            "passed": true,
+            "info": "3/3"
+          }
+        ],
+        "abstract_words": 216,
+        "introduction_words": 597,
+        "verified_references": 59
+      }
+    },
+    {
+      "timestamp_utc": "2026-12-02T19:01:51.785323+00:00",
+      "step": "05_generate_figures_tables_v2_basemap",
+      "status": "SUCCESS",
+      "details": {
+        "figures": [
+          "D:\\ouda\\future research\\Reserach Group Egypt\\Project 7\\03_figures\\Fig1_Study_Area_LCZ_SVI.png",
+          "D:\\ouda\\future research\\Reserach Group Egypt\\Project 7\\03_figures\\Fig2_Methodological_Workflow.png",
+          "D:\\ouda\\future research\\Reserach Group Egypt\\Project 7\\03_figures\\Fig3_LST_Summer_Winter_LISA.png",
+          "D:\\ouda\\future research\\Reserach Group Egypt\\Project 7\\03_figures\\Fig4_NDVI_GVI_Disparities_Districts_LCZ.png",
+          "D:\\ouda\\future research\\Reserach Group Egypt\\Project 7\\03_figures\\Fig5_Bivariate_Typology_LST_NDVI_GVI.png",
+          "D:\\ouda\\future research\\Reserach Group Egypt\\Project 7\\03_figures\\Fig6_Correlation_Heatmap_VIF.png",
+          "D:\\ouda\\future research\\Reserach Group Egypt\\Project 7\\03_figures\\Fig7_Local_R2_GWR_vs_MGWR.png",
+          "D:\\ouda\\future research\\Reserach Group Egypt\\Project 7\\03_figures\\Fig8_MGWR_Spatial_Coefficients_Bandwidths.png"
+        ],
+        "tables_docx": "D:\\ouda\\future research\\Reserach Group Egypt\\Project 7\\04_tables\\All_Tables_Formatted.docx"
+      }
+    },
+    {
+      "timestamp_utc": "2026-12-02T19:01:54.114337+00:00",
+      "step": "06_build_manuscript_v2",
+      "status": "SUCCESS",
+      "details": {
+        "abstract_word_count": 216,
+        "introduction_word_count": 597,
+        "verified_references_count": 59
+      }
+    },
+    {
+      "timestamp_utc": "2026-12-02T19:01:54.539153+00:00",
+      "step": "07_verify_submission",
+      "status": "SUCCESS",
+      "details": {
+        "checks": [
+          {
+            "item": "Directory architecture (01_data..06_submission_docs)",
+            "passed": true,
+            "info": "8/8"
+          },
+          {
+            "item": "verification_log.json real data extraction audit",
+            "passed": true,
+            "info": "Logged steps: 14"
+          },
+          {
+            "item": "Publication figures (8 x 300 DPI PNG & TIFF)",
+            "passed": true,
+            "info": "PNG=8, TIF=8"
+          },
+          {
+            "item": "Formatted statistical tables (CSV + DOCX)",
+            "passed": true,
+            "info": "CSVs=8, DOCX=True"
+          },
+          {
+            "item": "Crossref API-verified references (>= 50)",
+            "passed": true,
+            "info": "n=59"
+          },
+          {
+            "item": "Abstract word count strictly <= 230 words",
+            "passed": true,
+            "info": "216 words"
+          },
+          {
+            "item": "Introduction word count ~600 words (575-625)",
+            "passed": true,
+            "info": "597 words"
+          },
+          {
+            "item": "Named & Anonymized .docx + .tex exist",
+            "passed": true,
+            "info": "4/4 files"
+          },
+          {
+            "item": "Anonymized manuscript free of author identifiers",
+            "passed": true,
+            "info": "Zero leaks"
+          },
+          {
+            "item": "Submission documents (Cover Letter, Title Page, Declarations)",
+            "passed": true,
+            "info": "3/3"
+          }
+        ],
+        "abstract_words": 216,
+        "introduction_words": 597,
+        "verified_references": 59
+      }
+    },
+    {
+      "timestamp_utc": "2026-12-02T21:22:27.232134+00:00",
+      "step": "fetch_verified_references_v2_apa7",
+      "status": "SUCCESS",
+      "details": {
+        "verified_on_topic_count": 62,
+        "output_json": "D:\\ouda\\future research\\Reserach Group Egypt\\Project 7\\05_manuscript\\verified_references.json",
+        "output_bib": "D:\\ouda\\future research\\Reserach Group Egypt\\Project 7\\05_manuscript\\references.bib"
+      }
+    },
+    {
+      "timestamp_utc": "2026-12-02T21:28:58.955309+00:00",
+      "step": "05_generate_figures_tables_v3_q1_polish",
+      "status": "SUCCESS",
+      "details": {
+        "figures": [
+          "D:\\ouda\\future research\\Reserach Group Egypt\\Project 7\\03_figures\\Fig1_Study_Area_LCZ_SVI.png",
+          "D:\\ouda\\future research\\Reserach Group Egypt\\Project 7\\03_figures\\Fig2_Methodological_Workflow.png",
+          "D:\\ouda\\future research\\Reserach Group Egypt\\Project 7\\03_figures\\Fig3_LST_Summer_Winter_LISA.png",
+          "D:\\ouda\\future research\\Reserach Group Egypt\\Project 7\\03_figures\\Fig4_NDVI_GVI_Disparities_Districts_LCZ.png",
+          "D:\\ouda\\future research\\Reserach Group Egypt\\Project 7\\03_figures\\Fig5_Bivariate_Typology_LST_NDVI_GVI.png",
+          "D:\\ouda\\future research\\Reserach Group Egypt\\Project 7\\03_figures\\Fig6_Correlation_Heatmap_VIF.png",
+          "D:\\ouda\\future research\\Reserach Group Egypt\\Project 7\\03_figures\\Fig7_Local_R2_GWR_vs_MGWR.png",
+          "D:\\ouda\\future research\\Reserach Group Egypt\\Project 7\\03_figures\\Fig8_MGWR_Spatial_Coefficients_Bandwidths.png"
+        ],
+        "tables_docx": "D:\\ouda\\future research\\Reserach Group Egypt\\Project 7\\04_tables\\All_Tables_Formatted.docx"
+      }
+    },
+    {
+      "timestamp_utc": "2026-12-02T21:29:45.374778+00:00",
+      "step": "06_build_manuscript_v3_q1_apa7_omml",
+      "status": "SUCCESS",
+      "details": {
+        "abstract_words": 216,
+        "introduction_words": 577,
+        "discussion_words": 511,
+        "conclusions_words": 511,
+        "verified_apa7_references": 62,
+        "native_omml_equations": 6,
+        "font_enforced": "Times New Roman (#000000)"
+      }
+    },
+    {
+      "timestamp_utc": "2026-12-02T21:29:46.257193+00:00",
+      "step": "07_verify_submission_v3_q1_audit",
+      "status": "SUCCESS",
+      "details": {
+        "checks": [
+          {
+            "item": "6 ESRI Shapefile subdirectories (EPSG:32636)",
+            "passed": true,
+            "info": "10 .shp files"
+          },
+          {
+            "item": "Publication figures (8 x 300 DPI PNG & TIFF)",
+            "passed": true,
+            "info": "PNG=8, TIF=8"
+          },
+          {
+            "item": "100% on-topic Crossref references (>= 50, 0 off-topic)",
+            "passed": true,
+            "info": "n=62, off-topic=0"
+          },
+          {
+            "item": "Strict APA 7th alphabetical reference ordering",
+            "passed": true,
+            "info": "Alphabetical"
+          },
+          {
+            "item": "Abstract word count strictly <= 230 words",
+            "passed": true,
+            "info": "216 words"
+          },
+          {
+            "item": "Introduction word count ~600 words (575–625)",
+            "passed": true,
+            "info": "577 words"
+          },
+          {
+            "item": "Discussion word count ~500 words (475–525)",
+            "passed": true,
+            "info": "511 words"
+          },
+          {
+            "item": "Conclusions word count ~500 words (475–525)",
+            "passed": true,
+            "info": "511 words"
+          },
+          {
+            "item": "APA 7th in-text citations (zero [1] numeric brackets)",
+            "passed": true,
+            "info": "bracket_cites=0"
+          },
+          {
+            "item": "Universal Times New Roman across all DOCX files",
+            "passed": true,
+            "info": "non-TNR runs=0"
+          },
+          {
+            "item": "Strictly black (#000000) text across all DOCX files",
+            "passed": true,
+            "info": "non-black runs=0"
+          },
+          {
+            "item": "Native Word OMML equations (Eqs. 1–6 in both DOCX)",
+            "passed": true,
+            "info": "Named=6, Anon=6"
+          },
+          {
+            "item": "Anonymized manuscript free of author identifiers",
+            "passed": true,
+            "info": "Zero leaks"
+          }
+        ],
+        "abstract_words": 216,
+        "introduction_words": 577,
+        "discussion_words": 511,
+        "conclusions_words": 511,
+        "omml_equations": 6,
+        "verified_apa7_refs": 62
+      }
+    },
+    {
+      "timestamp_utc": "2026-12-02T21:49:57.413265+00:00",
+      "step": "05_generate_figures_tables_v4_precision",
+      "status": "SUCCESS",
+      "details": {
+        "figures": [
+          "D:\\ouda\\future research\\Reserach Group Egypt\\Project 7\\03_figures\\Fig1_Study_Area_LCZ_SVI.png",
+          "D:\\ouda\\future research\\Reserach Group Egypt\\Project 7\\03_figures\\Fig2_Methodological_Workflow.png",
+          "D:\\ouda\\future research\\Reserach Group Egypt\\Project 7\\03_figures\\Fig3_LST_Summer_Winter_LISA.png",
+          "D:\\ouda\\future research\\Reserach Group Egypt\\Project 7\\03_figures\\Fig4_NDVI_GVI_Disparities_Districts_LCZ.png",
+          "D:\\ouda\\future research\\Reserach Group Egypt\\Project 7\\03_figures\\Fig5_Bivariate_Typology_LST_NDVI_GVI.png",
+          "D:\\ouda\\future research\\Reserach Group Egypt\\Project 7\\03_figures\\Fig6_Correlation_Heatmap_VIF.png",
+          "D:\\ouda\\future research\\Reserach Group Egypt\\Project 7\\03_figures\\Fig7_Local_R2_GWR_vs_MGWR.png",
+          "D:\\ouda\\future research\\Reserach Group Egypt\\Project 7\\03_figures\\Fig8_MGWR_Spatial_Coefficients_Bandwidths.png"
+        ],
+        "tables_docx": "D:\\ouda\\future research\\Reserach Group Egypt\\Project 7\\04_tables\\All_Tables_Formatted.docx"
+      }
+    },
+    {
+      "timestamp_utc": "2026-12-02T21:50:58.944417+00:00",
+      "step": "06_build_manuscript_v3_q1_apa7_omml",
+      "status": "SUCCESS",
+      "details": {
+        "abstract_words": 216,
+        "introduction_words": 577,
+        "discussion_words": 511,
+        "conclusions_words": 511,
+        "verified_apa7_references": 62,
+        "native_omml_equations": 6,
+        "font_enforced": "Times New Roman (#000000)"
+      }
+    },
+    {
+      "timestamp_utc": "2026-12-02T21:50:59.678148+00:00",
+      "step": "07_verify_submission_v3_q1_audit",
+      "status": "SUCCESS",
+      "details": {
+        "checks": [
+          {
+            "item": "6 ESRI Shapefile subdirectories (EPSG:32636)",
+            "passed": true,
+            "info": "10 .shp files"
+          },
+          {
+            "item": "Publication figures (8 x 300 DPI PNG & TIFF)",
+            "passed": true,
+            "info": "PNG=8, TIF=8"
+          },
+          {
+            "item": "100% on-topic Crossref references (>= 50, 0 off-topic)",
+            "passed": true,
+            "info": "n=62, off-topic=0"
+          },
+          {
+            "item": "Strict APA 7th alphabetical reference ordering",
+            "passed": true,
+            "info": "Alphabetical"
+          },
+          {
+            "item": "Abstract word count strictly <= 230 words",
+            "passed": true,
+            "info": "216 words"
+          },
+          {
+            "item": "Introduction word count ~600 words (575–625)",
+            "passed": true,
+            "info": "577 words"
+          },
+          {
+            "item": "Discussion word count ~500 words (475–525)",
+            "passed": true,
+            "info": "511 words"
+          },
+          {
+            "item": "Conclusions word count ~500 words (475–525)",
+            "passed": true,
+            "info": "511 words"
+          },
+          {
+            "item": "APA 7th in-text citations (zero [1] numeric brackets)",
+            "passed": true,
+            "info": "bracket_cites=0"
+          },
+          {
+            "item": "Universal Times New Roman across all DOCX files",
+            "passed": true,
+            "info": "non-TNR runs=0"
+          },
+          {
+            "item": "Strictly black (#000000) text across all DOCX files",
+            "passed": true,
+            "info": "non-black runs=0"
+          },
+          {
+            "item": "Native Word OMML equations (Eqs. 1–6 in both DOCX)",
+            "passed": true,
+            "info": "Named=6, Anon=6"
+          },
+          {
+            "item": "Anonymized manuscript free of author identifiers",
+            "passed": true,
+            "info": "Zero leaks"
+          }
+        ],
+        "abstract_words": 216,
+        "introduction_words": 577,
+        "discussion_words": 511,
+        "conclusions_words": 511,
+        "omml_equations": 6,
+        "verified_apa7_refs": 62
+      }
+    }
+  ],
+  "last_updated_utc": "2026-12-02T21:50:59.678148+00:00"
+}

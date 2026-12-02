@@ -1,0 +1,7 @@
+Season,Model,R2,Adj_R2,AICc,RSS,Bandwidth_Info
+Summer Peak,OLS,0.6516,0.6498,5118.68,994.08,Global
+Summer Peak,GWR,0.9356,0.9127,2307.49,183.67,Single adaptive=102
+Summer Peak,MGWR,0.8854,0.8686,2753.44,327.01,Multiscale (143–143)
+Winter Baseline,OLS,0.4342,0.4314,6501.7,1614.16,Global
+Winter Baseline,GWR,0.8625,0.8199,4206.41,392.31,Single adaptive=116
+Winter Baseline,MGWR,0.7669,0.7325,4786.9,665.08,Multiscale (143–145)

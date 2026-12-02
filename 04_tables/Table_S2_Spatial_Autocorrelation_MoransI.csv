@@ -1,0 +1,7 @@
+Variable,Sample,Morans_I,Z_score,p_value
+LST_summer,Full_Metro_Grid (n=5485),0.8295,123.8,0.001
+LST_winter,Full_Metro_Grid (n=5485),0.735,109.7,0.001
+LST_summer,Active_Urban_Grid (n=2853),0.6874,74.58,0.001
+LST_winter,Active_Urban_Grid (n=2853),0.6357,68.98,0.001
+NDVI,Active_Urban_Grid (n=2853),0.7662,83.13,0.001
+GVI,Active_Urban_Grid (n=2853),0.9407,102.05,0.001

@@ -1,0 +1,19 @@
+# Python & Virtual Environment
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+
+# Large raw caches & third-party PDFs (reproducible via scripts 01-03)
+01_data/01_raw/satellite/*.tif
+01_data/01_raw/gee_rasters/*.tif
+01_data/01_raw/streetview_images/
+01_data/01_raw/*.parquet
+01_data/01_raw/cairo_osm_*.gpkg
+03_figures/*.tif
+Reference paper/
+
+# OS / IDE artifacts
+.DS_Store
+Thumbs.db
+~$*.docx

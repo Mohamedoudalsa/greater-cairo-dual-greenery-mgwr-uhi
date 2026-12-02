@@ -1,0 +1,8 @@
+LCZ,n_cells,NDVI_median,GVI_median,NDVI_norm_median,GVI_norm_median,LST_summer_mean,Mann_Whitney_U,p_value,Significance
+LCZ 9 Sparsely Built,921,0.1232,0.0273,0.2836,0.1329,46.24,715192.5,0.0,***
+LCZ 5 Open MidRise,1436,0.1378,0.0396,0.3041,0.1931,45.92,1816007.0,0.0,***
+LCZ F Bare Desert,13,0.1148,0.0012,0.2717,0.0058,45.7,169.0,2e-05,***
+LCZ 6 Open LowRise,204,0.1652,0.0086,0.3426,0.0418,45.47,41348.0,0.0,***
+LCZ 3 Compact LowRise,16,0.143,0.0296,0.3114,0.1442,45.46,253.0,0.0,***
+LCZ 2 Compact MidRise,145,0.1442,0.0326,0.3131,0.1589,45.22,19919.0,0.0,***
+LCZ D Green Agri,118,0.4947,0.0562,0.806,0.2743,42.02,13913.0,0.0,***
