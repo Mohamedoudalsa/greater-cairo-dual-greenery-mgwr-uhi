@@ -916,6 +916,25 @@
     "page": "467-483"
   },
   {
+    "key": "Xie2021_segformer",
+    "doi": "",
+    "authors": [
+      "Xie, E.",
+      "Wang, W.",
+      "Yu, Z.",
+      "Anandkumar, A.",
+      "Alvarez, J. M.",
+      "Luo, P."
+    ],
+    "first_author": "Xie",
+    "year": 2021,
+    "title": "SegFormer: Simple and Efficient Design for Semantic Segmentation with Transformers",
+    "journal": "Advances in Neural Information Processing Systems",
+    "volume": "34",
+    "issue": "",
+    "page": "12077–12090"
+  },
+  {
     "key": "Yang2010_05010",
     "doi": "10.1016/j.buildenv.2009.05.010",
     "authors": [
@@ -1020,24 +1039,6 @@
     "volume": "262",
     "issue": "",
     "page": "111790"
-  },
-  {
-    "key": "Zhao2017_17660",
-    "doi": "10.1109/cvpr.2017.660",
-    "authors": [
-      "Zhao, H.",
-      "Shi, J.",
-      "Qi, X.",
-      "Wang, X.",
-      "Jia, J."
-    ],
-    "first_author": "Zhao",
-    "year": 2017,
-    "title": "Pyramid Scene Parsing Network",
-    "journal": "2017 IEEE Conference on Computer Vision and Pattern Recognition (CVPR)",
-    "volume": "",
-    "issue": "",
-    "page": "6230-6239"
   },
   {
     "key": "Zhou2018_10048",

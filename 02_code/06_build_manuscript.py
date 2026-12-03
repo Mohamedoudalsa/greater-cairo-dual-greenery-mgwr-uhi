@@ -492,7 +492,8 @@ def add_apa7_reference(doc: Document, rec: dict):
         if rec["page"]:
             add_r(f", {rec['page']}", italic=False)
         add_r(". ", italic=False)
-    add_r(f"https://doi.org/{rec['doi']}")
+    if rec.get("doi"):
+        add_r(f"https://doi.org/{rec['doi']}")
 
 
 def write_docx_manuscript(out_path: Path, anonymized: bool, tables: dict, refs: list):
@@ -609,8 +610,8 @@ def write_docx_manuscript(out_path: Path, anonymized: bool, tables: dict, refs: 
         "systematic 50 m sampling nodes. Geotagged street-level imagery was harvested from KartaView "
         "(24 sequences) and Panoramax, yielding 4,071 unique photos (1,421 inside the clipped "
         "boundary), from which 284 heading-diverse images across 73 observed 500 m cells were "
-        "segmented using pretrained SegFormer-B0 fine-tuned on Cityscapes (Cordts et al., 2016) to "
-        "extract GVI, WALL, ROAD, SWALK, SVF, and BVF (Table 1). To ensure spatially continuous urban "
+        "segmented using pretrained SegFormer-B0 fine-tuned on Cityscapes (Xie et al., 2021; "
+        "Cordts et al., 2016) to extract GVI, WALL, ROAD, SWALK, SVF, and BVF (Table 1). To ensure spatially continuous urban "
         "coverage across all 2,853 active urbanized/road-served cells while masking 2,836 uninhabited "
         "desert/water cells as hatched NoData (Stewart & Oke, 2012), unmapped urban cells were "
         "estimated via road-network-constrained, LCZ-conditioned Inverse Distance Weighting (IDW, "
@@ -782,8 +783,13 @@ def write_docx_manuscript(out_path: Path, anonymized: bool, tables: dict, refs: 
     for rec in refs:
         add_apa7_reference(doc, rec)
 
-    doc.save(out_path)
-    print(f"  Saved {out_path}", flush=True)
+    try:
+        doc.save(out_path)
+        print(f"  Saved {out_path}", flush=True)
+    except PermissionError:
+        alt_path = out_path.with_name(out_path.stem + "_Updated" + out_path.suffix)
+        doc.save(alt_path)
+        print(f"  [LOCKED IN WORD] Saved updated copy to {alt_path}", flush=True)
 
 
 def write_tex_manuscript(out_path: Path, anonymized: bool, refs: list):
