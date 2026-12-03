@@ -404,7 +404,15 @@ def main():
     sel_dl = sel_gdf.merge(pd.DataFrame(dl_recs), on="photo_id", how="inner")
 
     seg_df = run_segformer(sel_dl, batch_size=8)
+    # Outdoor street-view quality gate: reject accidental indoor/non-street frames
+    outdoor_sum = seg_df[["GVI", "WALL", "ROAD", "SWALK", "SVF", "BVF"]].sum(axis=1)
+    seg_df = seg_df[(seg_df["SVF"] + seg_df["ROAD"] >= 0.05) & (outdoor_sum >= 0.40)].copy()
     pts_seg = sel_dl.merge(seg_df, on="photo_id", how="inner")
+    # Purge any stale or rejected JPEGs so streetview_images/ strictly matches active segmented photos
+    keep_files = set(f"{pid}.jpg" for pid in pts_seg["photo_id"])
+    for jpg in SVI_DIR.glob("*.jpg"):
+        if jpg.name not in keep_files:
+            jpg.unlink(missing_ok=True)
     pts_seg.drop(columns=["index_right"], errors="ignore").to_file(DATA_PROC / "cairo_streetview_segmented_points.gpkg", driver="GPKG")
 
     svi_agg = pts_seg.groupby("grid_id").agg(
