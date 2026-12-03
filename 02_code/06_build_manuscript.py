@@ -19,6 +19,7 @@ Builds Named & Anonymized .docx/.tex manuscripts and Submission Docs with:
 import sys
 import json
 import re
+import html
 from pathlib import Path
 import pandas as pd
 from docx import Document
@@ -363,10 +364,14 @@ def add_omml_equation(doc: Document, omml_inner_xml: str, eq_num: int):
     r1.font.color.rgb = BLACK
 
 
+def _mdelim(inner_xml: str) -> str:
+    return f'<m:d><m:dPr><m:begChr m:val="("/><m:endChr m:val=")"/></m:dPr><m:e>{inner_xml}</m:e></m:d>'
+
+
 def get_equations_omml():
     eq1 = (
-        _mr("LST = ") + _msub("A", "i") + _mfrac(_msub("T", "b"), _mr("ε"))
-        + _mr(" + ") + _msub("B", "i") + _mfrac(_mr("1"), _mr("ε"))
+        _mr("LST = ") + _msub("A", "i") + _mr(" · ") + _mdelim(_mfrac(_msub("T", "b"), _mr("ε")))
+        + _mr(" + ") + _msub("B", "i") + _mr(" · ") + _mdelim(_mfrac(_mr("1"), _mr("ε")))
         + _mr(" + ") + _msub("C", "i")
     )
     eq2 = _mr("NDVI = ") + _mfrac(_msub("ρ", "NIR") + _mr(" − ") + _msub("ρ", "Red"), _msub("ρ", "NIR") + _mr(" + ") + _msub("ρ", "Red"))
@@ -418,10 +423,10 @@ def add_three_line_table(doc: Document, caption: str, df: pd.DataFrame):
             '</w:tcBorders>'
         ))
         cell.text = ""
-        r = cell.paragraphs[0].add_run(str(c).replace("_", " "))
+        r = cell.paragraphs[0].add_run(str(c))
         r.bold = True
         r.font.name = FONT_NAME
-        r.font.size = Pt(9.0)
+        r.font.size = Pt(10.0)
         r.font.color.rgb = BLACK
 
     for _, row in df.iterrows():
@@ -430,7 +435,7 @@ def add_three_line_table(doc: Document, caption: str, df: pd.DataFrame):
             cells[j].text = ""
             r = cells[j].paragraphs[0].add_run(str(v))
             r.font.name = FONT_NAME
-            r.font.size = Pt(9.0)
+            r.font.size = Pt(10.0)
             r.font.color.rgb = BLACK
 
     doc.add_paragraph()
@@ -461,7 +466,7 @@ def add_apa7_reference(doc: Document, rec: dict):
     p.paragraph_format.first_line_indent = Inches(-0.5)
     p.paragraph_format.space_after = Pt(4)
 
-    auths = rec["authors"]
+    auths = [html.unescape(a) for a in rec["authors"]]
     if len(auths) == 1:
         auth_str = auths[0]
     elif len(auths) <= 20:
@@ -470,7 +475,7 @@ def add_apa7_reference(doc: Document, rec: dict):
         auth_str = ", ".join(auths[:19]) + ", ... " + auths[-1]
 
     def add_r(txt, italic=False):
-        r = p.add_run(txt)
+        r = p.add_run(html.unescape(txt))
         r.font.name = FONT_NAME
         r.font.size = Pt(10.0)
         r.font.color.rgb = BLACK
@@ -536,9 +541,10 @@ def write_docx_manuscript(out_path: Path, anonymized: bool, tables: dict, refs: 
         "dissolved into nine contiguous irregular metropolitan districts totaling 1,426.01 km² "
         "(Fig. 1a): (1) Giza–Dokki–Agouza, (2) Heliopolis–Nozha, (3) Historic Cairo & Downtown, "
         "(4) Imbaba–Warraq, (5) Maadi South, (6) Nasr City, (7) New Cairo, (8) Shubra El-Kheima, "
-        "and (9) Shubra North Cairo. The irregular metropolitan boundary was discretized into 5,698 "
-        "clipped 500 m × 500 m grid cells (EPSG:32636, UTM Zone 36N), quadrupling spatial resolution "
-        "relative to the 1 km Guangzhou study (Huang et al., 2025)."
+        "and (9) Shubra North Cairo. To capture fine-grained intra-urban morphological transitions "
+        "between compact historic cores, alluvial neighborhoods, and desert extensions, the "
+        "irregular metropolitan boundary was discretized into 5,698 clipped 500 m × 500 m analytical "
+        "grid cells (EPSG:32636, UTM Zone 36N)."
     )
     add_figure_block(
         doc, FIG_DIR / "Fig1_Study_Area_LCZ_SVI.png",
@@ -572,7 +578,7 @@ def write_docx_manuscript(out_path: Path, anonymized: bool, tables: dict, refs: 
         "cloud cover < 2.8%) were processed for Summer Peak (five scenes across June–August "
         "2024–2025) and Winter Baseline (four scenes across December 2024–February 2025) with "
         "QA_PIXEL cloud/shadow masking. Following the Statistical Mono-Window (SMW) emissivity-"
-        "corrected formulation (Ermida et al., 2020; Huang et al., 2025), Land Surface Temperature "
+        "corrected formulation (Ermida et al., 2020), Land Surface Temperature "
         "(LST) relates top-of-atmosphere brightness temperature (T_b) and surface emissivity (ε) as:"
     )
     add_omml_equation(doc, eqs[1], 1)
@@ -606,7 +612,7 @@ def write_docx_manuscript(out_path: Path, anonymized: bool, tables: dict, refs: 
         "segmented using pretrained SegFormer-B0 fine-tuned on Cityscapes (Cordts et al., 2016) to "
         "extract GVI, WALL, ROAD, SWALK, SVF, and BVF (Table 1). To ensure spatially continuous urban "
         "coverage across all 2,853 active urbanized/road-served cells while masking 2,836 uninhabited "
-        "desert/water cells as hatched NoData (Huang et al., 2025), unmapped urban cells were "
+        "desert/water cells as hatched NoData (Stewart & Oke, 2012), unmapped urban cells were "
         "estimated via road-network-constrained, LCZ-conditioned Inverse Distance Weighting (IDW, "
         "p = 2, k = 12 nearest observed cells blended 70/30 with empirical LCZ profiles and physical "
         "NDVI/BD scaling)."
@@ -915,12 +921,34 @@ def main():
         ["Avg. Building Volume", "BV", "Mean volume in grid (m³)", "(1/n) * sum(V_i)"],
         ["Volume Variation", "BV_SD", "Volume std. dev. (m³)", "SD(V_i)"],
     ], columns=["Indicator", "Abbr.", "Description", "Formula"])
+    t3a_df = pd.read_csv(TABLE_DIR / "Table_3_MannWhitney_Districts.csv").rename(columns={
+        "District": "District", "n_cells": "n", "NDVI_median": "Median NDVI", "GVI_median": "Median GVI",
+        "NDVI_norm_median": "Norm. NDVI", "GVI_norm_median": "Norm. GVI",
+        "LST_summer_mean": "Summer LST (°C)", "LST_winter_mean": "Winter LST (°C)",
+        "Mann_Whitney_U": "Mann–Whitney U", "p_value": "p-value", "Significance": "Sig."
+    })
+    t3b_df = pd.read_csv(TABLE_DIR / "Table_3b_MannWhitney_LCZ.csv").rename(columns={
+        "LCZ": "LCZ", "n_cells": "n", "NDVI_median": "Median NDVI", "GVI_median": "Median GVI",
+        "NDVI_norm_median": "Norm. NDVI", "GVI_norm_median": "Norm. GVI",
+        "LST_summer_mean": "Summer LST (°C)", "Mann_Whitney_U": "Mann–Whitney U",
+        "p_value": "p-value", "Significance": "Sig."
+    })
+    for d in (t3a_df, t3b_df):
+        if "p-value" in d.columns:
+            d["p-value"] = d["p-value"].apply(lambda v: "< 0.001" if float(v) < 0.001 else f"{float(v):.3f}")
+    t4_df = pd.read_csv(TABLE_DIR / "Table_4_Model_Comparison_OLS_GWR_MGWR.csv").rename(columns={
+        "Season": "Season", "Model": "Model", "R2": "R²", "Adj_R2": "Adj. R²",
+        "AICc": "AICc", "RSS": "RSS", "Bandwidth_Info": "Bandwidth Specification"
+    })
+    t5_df = pd.read_csv(TABLE_DIR / "Table_5_MGWR_Coefficients_Bandwidths.csv").rename(columns={
+        "Indicator": "Indicator", "Minimum": "Min", "Maximum": "Max", "Mean": "Mean β",
+        "SD": "SD", "Bandwidth_NN": "Bandwidth (NN)", "Pct_Significant_p05": "Sig. Cells (%)",
+        "Spatial_Scale": "Scale", "Winter_Mean_Beta": "Winter Mean β",
+        "Winter_Bandwidth_NN": "Winter Bandwidth (NN)"
+    })
     tables = {
         "t1": t1, "t2": t2,
-        "t3a": pd.read_csv(TABLE_DIR / "Table_3_MannWhitney_Districts.csv"),
-        "t3b": pd.read_csv(TABLE_DIR / "Table_3b_MannWhitney_LCZ.csv"),
-        "t4": pd.read_csv(TABLE_DIR / "Table_4_Model_Comparison_OLS_GWR_MGWR.csv"),
-        "t5": pd.read_csv(TABLE_DIR / "Table_5_MGWR_Coefficients_Bandwidths.csv"),
+        "t3a": t3a_df, "t3b": t3b_df, "t4": t4_df, "t5": t5_df,
     }
 
     write_docx_manuscript(MANUSCRIPT_NAMED / "Manuscript_Greater_Cairo_UHI_MGWR_Named.docx", False, tables, refs)

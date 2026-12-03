@@ -260,12 +260,12 @@ def make_fig1(egypt_wgs, bound_wgs, districts_3857, bound_3857, full_3857, svi_3
     plot_district_numbers(ax1, districts_3857, fontsize=10.0)
     add_basemap_and_chrome(
         ax1, bounds, "(b) Greater Cairo Administrative Districts (9 Districts)",
-        scale_km=10, right_pad_frac=0.22, bottom_pad_frac=0.10
+        scale_km=10, right_pad_frac=0.15, bottom_pad_frac=0.07
     )
     dist_lines = "\n".join([f"{int(r['dist_id'])}: {r['district'].replace('_', ' ')}" for _, r in districts_3857.sort_values("dist_id").iterrows()])
-    ax1.text(0.985, 0.025, dist_lines, transform=ax1.transAxes, ha="right", va="bottom",
-             fontsize=7.3, fontweight="bold", color="#000000", linespacing=1.22, zorder=20,
-             bbox=dict(boxstyle="round,pad=0.35", facecolor="white", edgecolor="#333333", lw=0.8, alpha=0.98))
+    ax1.text(0.988, 0.022, dist_lines, transform=ax1.transAxes, ha="right", va="bottom",
+             fontsize=7.0, fontweight="bold", color="#000000", linespacing=1.18, zorder=20,
+             bbox=dict(boxstyle="round,pad=0.30", facecolor="white", edgecolor="#333333", lw=0.8, alpha=0.98))
 
     # Panel (c): Local Climate Zones (500 m Clipped Grid)
     ax2 = fig.add_subplot(gs[1, 0])
@@ -562,8 +562,8 @@ def make_fig8(mgwr_3857, nodata_3857, districts_3857, bound_3857, mgwr_tbl):
     inds = mgwr_tbl["Indicator"].tolist()
     ncols = 3
     nrows = int(np.ceil(len(inds) / ncols))
-    fig, axes = plt.subplots(nrows, ncols, figsize=(16.5, 3.75 * nrows))
-    fig.subplots_adjust(wspace=0.12, hspace=0.16, bottom=0.01, top=0.97, left=0.01, right=0.96)
+    fig, axes = plt.subplots(nrows, ncols, figsize=(16.8, 3.85 * nrows))
+    fig.subplots_adjust(wspace=0.07, hspace=0.14, bottom=0.01, top=0.98, left=0.005, right=0.97)
     axes = np.array(axes).reshape(-1)
     bounds = districts_3857.total_bounds
 
@@ -577,7 +577,7 @@ def make_fig8(mgwr_3857, nodata_3857, districts_3857, bound_3857, mgwr_tbl):
         sig_col = f"sig_{ind}"
 
         if len(nodata_3857) > 0:
-            nodata_3857.plot(ax=ax, facecolor="#F4F4F4", edgecolor="#AAAAAA", hatch="///", linewidth=0.18, alpha=0.8)
+            nodata_3857.plot(ax=ax, facecolor="#F4F4F4", edgecolor="#AAAAAA", hatch="///", linewidth=0.22, alpha=0.8)
 
         ns_sub = mgwr_3857[mgwr_3857[sig_col] == 0]
         sig_sub = mgwr_3857[mgwr_3857[sig_col] == 1]
@@ -585,13 +585,13 @@ def make_fig8(mgwr_3857, nodata_3857, districts_3857, bound_3857, mgwr_tbl):
         max_abs = max(abs(mgwr_3857[beta_col].quantile(0.02)), abs(mgwr_3857[beta_col].quantile(0.98)), 0.05)
         norm = TwoSlopeNorm(vmin=-max_abs, vcenter=0.0, vmax=max_abs)
 
-        # Explicit 500 m x 500 m grid cell borders (edgecolor='#555555', linewidth=0.18)
+        # Crisper 500 m x 500 m grid cell borders (edgecolor='#444444', linewidth=0.22)
         if len(ns_sub) > 0:
-            ns_sub.plot(ax=ax, color="#DCDCDC", edgecolor="#555555", linewidth=0.18, alpha=0.78)
+            ns_sub.plot(ax=ax, color="#DCDCDC", edgecolor="#444444", linewidth=0.22, alpha=0.78)
         if len(sig_sub) > 0:
-            sig_sub.plot(ax=ax, column=beta_col, cmap="RdBu_r", norm=norm, edgecolor="#555555", linewidth=0.18, alpha=0.93)
+            sig_sub.plot(ax=ax, column=beta_col, cmap="RdBu_r", norm=norm, edgecolor="#444444", linewidth=0.22, alpha=0.93)
         else:
-            mgwr_3857.plot(ax=ax, column=beta_col, cmap="RdBu_r", norm=norm, edgecolor="#555555", linewidth=0.18, alpha=0.55)
+            mgwr_3857.plot(ax=ax, column=beta_col, cmap="RdBu_r", norm=norm, edgecolor="#444444", linewidth=0.22, alpha=0.55)
 
         plot_dotted_and_outer_boundaries(ax, districts_3857, bound_3857, inner_lw=0.65, outer_lw=1.0)
 
