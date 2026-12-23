@@ -868,7 +868,17 @@ def build_manuscript_docx(out_path: Path, blinded: bool, tables: dict, refs: lis
             f"({ZENODO_NOTE_NAMED})."
         )
 
-    if not blinded:
+    if blinded:
+        add_black_heading(doc, "Acknowledgment and Funding", level=1)
+        add_black_para(doc, "[Acknowledgment and funding details removed for double-blind peer review.]")
+    else:
+        add_black_heading(doc, "Acknowledgment", level=1)
+        add_black_para(
+            doc,
+            "The authors extend their appreciation to the Deanship of Research and Graduate Studies "
+            "at King Khalid University for funding this work through Large Research Groups Program "
+            "under grant number RGP2/263/47."
+        )
         add_black_heading(doc, "Author Contributions", level=1)
         add_black_para(
             doc,
@@ -876,9 +886,25 @@ def build_manuscript_docx(out_path: Path, blinded: bool, tables: dict, refs: lis
             "Data curation, Investigation, Visualization, Writing – original draft, Writing – review & editing."
         )
         add_black_heading(doc, "Funding", level=1)
-        add_black_para(doc, "This research received no specific external grant funding.")
+        add_black_para(
+            doc,
+            "This work was funded by the Deanship of Research and Graduate Studies at King Khalid "
+            "University through the Large Research Groups Program under grant number RGP2/263/47."
+        )
         add_black_heading(doc, "Competing Interests", level=1)
         add_black_para(doc, "The author declares no competing financial or non-financial interests.")
+
+    add_black_heading(doc, "Declaration of Generative AI and AI-Assisted Technologies", level=1)
+    add_black_para(
+        doc,
+        "During the preparation of this work, the author used generative AI and AI-assisted tools "
+        "solely for Python workflow engineering support, formatting automation, and language editing. "
+        "All geospatial data retrievals, SegFormer-B0 street-view segmentations, cross-validations, "
+        "statistical tests, and MGWR computations were executed directly on real open-source datasets "
+        "and independently verified. After using these tools, the author reviewed and edited the "
+        "content as needed and takes full responsibility for the scientific accuracy and integrity "
+        "of the published article."
+    )
 
     add_black_heading(doc, "References", level=1)
     for rec in refs:
@@ -900,12 +926,31 @@ def build_title_page_and_cover_letter_and_metadata():
     add_black_para(tp, f"*Corresponding Author Email: {AUTHOR_EMAIL}", align=WD_ALIGN_PARAGRAPH.LEFT)
     add_black_para(tp, "ORCID: [Insert verified ORCID iD prior to Editorial Manager upload]", align=WD_ALIGN_PARAGRAPH.LEFT)
     add_black_para(tp, f"Keywords: {KEYWORDS}", align=WD_ALIGN_PARAGRAPH.LEFT)
-    add_black_heading(tp, "Acknowledgments", level=2)
-    add_black_para(tp, "The author acknowledges the open-data contributors of USGS/NASA Landsat, Overture Maps Foundation, OpenStreetMap, KartaView, Panoramax, and GADM.")
+    add_black_heading(tp, "Acknowledgment", level=2)
+    add_black_para(
+        tp,
+        "The authors extend their appreciation to the Deanship of Research and Graduate Studies "
+        "at King Khalid University for funding this work through Large Research Groups Program "
+        "under grant number RGP2/263/47."
+    )
     add_black_heading(tp, "Funding", level=2)
-    add_black_para(tp, "This research received no specific grant from any funding agency in the public, commercial, or not-for-profit sectors.")
+    add_black_para(
+        tp,
+        "This work was funded by the Deanship of Research and Graduate Studies at King Khalid "
+        "University through the Large Research Groups Program under grant number RGP2/263/47."
+    )
     add_black_heading(tp, "Competing Interests", level=2)
     add_black_para(tp, "The author declares no competing financial or personal interests.")
+    add_black_heading(tp, "Declaration of Generative AI and AI-Assisted Technologies", level=2)
+    add_black_para(
+        tp,
+        "During the preparation of this work, the author used generative AI and AI-assisted tools "
+        "solely for Python workflow engineering support, formatting automation, and language editing. "
+        "All geospatial retrievals, SegFormer-B0 segmentations, cross-validations, statistical tests, "
+        "and MGWR computations were executed directly on real open-source datasets. The author "
+        "reviewed and edited the content as needed and takes full responsibility for the content of "
+        "the publication."
+    )
     add_black_heading(tp, "Data Availability", level=2)
     add_black_para(
         tp,
