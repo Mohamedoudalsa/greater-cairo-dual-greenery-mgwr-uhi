@@ -1,0 +1,16 @@
+Indicator,VIF_All,VIF_Final_Model,Retained_in_MGWR
+BD,5.438,1.202,True
+FAR,9.572,,False
+BH,3.996,1.189,True
+BH_SD,1.382,1.218,True
+BV,1.319,1.311,True
+BV_SD,1.438,1.376,True
+GVI,13.038,1.329,True
+WALL,4.206,,False
+ROAD,12.031,,False
+SWALK,2.606,,False
+SVF,39.435,1.534,True
+BVF,60.114,,False
+NDVI,8.302,8.132,True
+dist_nile_m,3.97,2.409,True
+BSI,9.303,9.222,True

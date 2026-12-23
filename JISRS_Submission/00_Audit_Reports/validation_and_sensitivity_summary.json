@@ -1,0 +1,11 @@
+{
+  "n_observed_cells": 73,
+  "overall_mann_whitney_U": 4347.5,
+  "overall_mann_whitney_p": 4.543019537414259e-11,
+  "overall_wilcoxon_W": 223.0,
+  "overall_wilcoxon_p": 5.70058288662514e-10,
+  "observed_only_ols_summer_r2": 0.6624,
+  "observed_only_ols_summer_adj_r2": 0.6202,
+  "observed_only_ols_winter_r2": 0.5218,
+  "observed_only_ols_winter_adj_r2": 0.462
+}

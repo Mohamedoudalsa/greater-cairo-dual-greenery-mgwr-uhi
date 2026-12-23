@@ -1,0 +1,8 @@
+District,n_cells,NDVI_median,GVI_median,NDVI_norm_median,GVI_norm_median,LST_summer_mean,LST_winter_mean,Mann_Whitney_U,p_value,Significance
+All Observed Cells (Overall),73,0.1273,0.0049,0.2427,0.0238,46.75,22.43,4347.5,0.0,***
+Heliopolis Nozha,7,0.1026,0.0073,0.1329,0.0356,49.88,23.76,43.0,0.01748,**
+Historic Downtown,4,0.1118,0.0109,0.1739,0.0532,47.24,23.51,14.0,0.11429,ns
+Shubra North Cairo,20,0.1204,0.0033,0.2123,0.0163,47.18,22.52,361.0,1e-05,***
+New Cairo,19,0.1924,0.0453,0.5322,0.2211,46.38,22.27,284.0,0.00264,***
+Shubra El Kheima,13,0.1413,0.0028,0.305,0.0135,45.69,21.84,151.0,0.00071,***
+Maadi South,10,0.1112,0.0033,0.1713,0.0162,45.6,21.99,100.0,0.00018,***

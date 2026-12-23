@@ -1,0 +1,26 @@
+{
+  "title": "Hyper-Arid Thermal Inversion and the Walled-Compound Greenery Gap in Greater Cairo: Leakage-Free Dual-Perspective Satellite, 3D Morphology, and Street-View MGWR Code and Dataset (v2.0)",
+  "upload_type": "dataset",
+  "description": "Reproducible, leakage-free Python pipeline, independent cross-validation scripts and logs, processed 500 m x 500 m GeoPackages and CSVs, projected ESRI Shapefiles (EPSG:32636), and statistical tables accompanying the Journal of the Indian Society of Remote Sensing (JISRS) submission on Greater Cairo urban heat islands.",
+  "creators": [
+    {
+      "name": "Ouda, Mohamed Mohamed",
+      "affiliation": "Department of Architecture, College of Architecture and Planning, King Khalid University, Abha 61421, Saudi Arabia"
+    }
+  ],
+  "keywords": [
+    "Land Surface Temperature",
+    "Green View Index",
+    "NDVI",
+    "SegFormer",
+    "Multiscale Geographically Weighted Regression",
+    "MGWR",
+    "Greater Cairo",
+    "Hyper-Arid Urban Climate",
+    "3D Building Morphology"
+  ],
+  "license": "MIT",
+  "access_right": "open",
+  "language": "eng",
+  "version": "2.0.0"
+}

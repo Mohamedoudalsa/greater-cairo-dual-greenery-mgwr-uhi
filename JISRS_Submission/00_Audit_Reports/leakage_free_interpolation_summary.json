@@ -1,0 +1,14 @@
+{
+  "leakage_free_formula": "0.70 * IDW(k=12, p=2) + 0.30 * LCZ_empirical_mean (ZERO NDVI, ZERO BD)",
+  "segmented_svi_photos": 284,
+  "cells_svi_observed": 73,
+  "cells_svi_interpolated": 2789,
+  "cells_nodata_desert_water": 2836,
+  "active_urban_regression_cells": 2853,
+  "observed_GVI_mean": 0.0257,
+  "observed_GVI_median": 0.0049,
+  "interpolated_GVI_mean": 0.0327,
+  "active_urban_GVI_mean": 0.0325,
+  "corr_NDVI_GVI_observed_only": 0.2328,
+  "corr_NDVI_GVI_active_urban": 0.0229
+}

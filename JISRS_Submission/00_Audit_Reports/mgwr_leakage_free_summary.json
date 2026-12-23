@@ -1,0 +1,58 @@
+{
+  "n_cells_full_metro": 5485,
+  "n_cells_active_urban_mgwr": 2853,
+  "selected_predictors": [
+    "BD",
+    "BH",
+    "BH_SD",
+    "BV",
+    "BV_SD",
+    "GVI",
+    "SVF",
+    "NDVI",
+    "dist_nile_m",
+    "BSI"
+  ],
+  "dropped_collinear_predictors": [
+    [
+      "BVF",
+      60.11
+    ],
+    [
+      "FAR",
+      9.57
+    ],
+    [
+      "WALL",
+      "Local SVI collinearity"
+    ],
+    [
+      "ROAD",
+      "Local SVI collinearity"
+    ],
+    [
+      "SWALK",
+      "Local SVI collinearity"
+    ]
+  ],
+  "morans_i_full_summer_lst": 0.8295,
+  "morans_i_full_summer_z": 123.8,
+  "morans_i_full_winter_lst": 0.735,
+  "morans_i_full_winter_z": 109.7,
+  "summer_ols_r2": 0.6357,
+  "summer_ols_aicc": 5237.4,
+  "summer_gwr_r2": 0.9414,
+  "summer_gwr_aicc": 2117.44,
+  "summer_gwr_bw": 74,
+  "summer_mgwr_r2": 0.8448,
+  "summer_mgwr_adj_r2": 0.8305,
+  "summer_mgwr_aicc": 3307.64,
+  "summer_mgwr_rss": 442.9,
+  "winter_ols_r2": 0.4148,
+  "winter_ols_aicc": 6589.9,
+  "winter_gwr_r2": 0.8543,
+  "winter_gwr_aicc": 4102.45,
+  "winter_mgwr_r2": 0.7305,
+  "winter_mgwr_adj_r2": 0.7052,
+  "winter_mgwr_aicc": 4893.34
+}

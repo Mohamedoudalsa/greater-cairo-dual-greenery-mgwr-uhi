@@ -1,0 +1,21 @@
+JOURNAL OF THE INDIAN SOCIETY OF REMOTE SENSING (JISRS) — EDITORIAL MANAGER METADATA
+====================================================================================
+
+TITLE:
+Hyper-Arid Thermal Inversion and the Walled-Compound Greenery Gap in Greater Cairo: A Validated Dual-Perspective Satellite, 3D Morphology, and Street-View MGWR Assessment
+
+RUNNING TITLE:
+Dual-Perspective Greenery, 3D Morphology, and LST in Greater Cairo
+
+KEYWORDS:
+Land Surface Temperature; Green View Index; Normalized Difference Vegetation Index; SegFormer; Multiscale Geographically Weighted Regression; Hyper-Arid Urban Climate; Greater Cairo
+
+KEY FINDINGS / HIGHLIGHTS:
+- Leakage-free LCZ-IDW street-view interpolation (zero NDVI/BD input) validated via LOOCV (GVI RMSE = 0.0251, R² = 0.622; SVF R² = 0.583).
+- Overture 3D building heights validated via stratified 10-fold CV (n = 3,009 buildings; 500 m cell RMSE = 3.41 m, R² = 0.949).
+- Strictly observed-only Mann–Whitney U tests (n = 73 cells) confirm satellite NDVI exceeds pedestrian GVI in 5 of 6 districts (overall p < 0.001).
+- Convergent MGWR outperforms OLS in summer (R² = 0.8448 vs. 0.6357; ΔAICc = −1,929.8) and winter (R² = 0.7305 vs. 0.4148).
+- Bare soil (β = +1.058) and Nile distance (β = +0.271) warm daytime Cairo, while building density (β = −0.185) cools via canyon shading, confirmed on observed-only cells.
+
+ABSTRACT (249 words):
+Satellite vegetation indices often misrepresent pedestrian greenery in desert cities where perimeter walls hide private gardens from public streets. This study integrates multi-seasonal Landsat 8/9 imagery (2024–2025), 529,474 Overture Maps 3D building footprints, and SegFormer-B0 segmented street-view photographs across 5,698 clipped 500 m × 500 m cells in Greater Cairo (1,426.01 km², nine districts). To prevent cross-variable leakage, unmapped urban streets (2,789 cells) were interpolated solely from spatial distance and Local Climate Zone (LCZ) profiles without satellite NDVI or building density inputs. Leave-one-out cross-validation on 73 observed street-view cells achieved RMSE = 0.0251, MAE = 0.0145, and R² = 0.622 for Green View Index (GVI); stratified 10-fold cross-validation on 3,009 tagged buildings yielded cell-level RMSE = 3.41 m and R² = 0.949 (n = 138 cells). Summer daytime land surface temperature (LST) spanned 32.05–53.56 °C (mean 46.56 °C; winter 22.42 °C), with strong spatial clustering (summer Moran's I = 0.8295, p < 0.001). Observed-only Mann–Whitney U tests (n = 73) confirmed normalized NDVI exceeded GVI overall (U = 4,347.5, p < 0.001) and in five of six sampled districts (p < 0.05). Multiscale Geographically Weighted Regression (MGWR) outperformed OLS in summer (R² = 0.8448 vs. 0.6357; ΔAICc = −1,929.8) and winter (R² = 0.7305 vs. 0.4148). Bare Soil Index (β = +1.058), volume variation (β = +0.428), and Nile distance (β = +0.271) warmed daytime surfaces, whereas building density (β = −0.185; winter −0.360) and mean volume (β = −0.267) cooled via canyon shading—confirmed on observed-only cells without interpolation.

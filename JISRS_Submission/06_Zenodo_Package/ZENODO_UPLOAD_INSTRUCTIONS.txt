@@ -1,0 +1,25 @@
+ZENODO RELEASE & DOI MINTING INSTRUCTIONS
+=========================================
+
+Because no local ZENODO_TOKEN environment variable was configured on this machine,
+the complete reproducible Zenodo release package has been assembled for one-click
+upload and DOI minting.
+
+Option A — Automatic GitHub-to-Zenodo Integration (Recommended):
+1. Sign in to https://zenodo.org with your GitHub account.
+2. Go to Zenodo -> Account -> GitHub and toggle ON:
+   `Mohamedoudalsa/greater-cairo-dual-greenery-mgwr-uhi`
+3. On GitHub, create a new Release (tag `v2.0.0`, title: `JISRS Leakage-Free & Validated Release v2.0.0`).
+4. Zenodo will automatically read `.zenodo.json`, archive the repository, and mint a permanent DOI.
+
+Option B — Direct Manual Upload:
+1. Sign in to https://zenodo.org and click "New upload".
+2. Upload: `greater-cairo-dual-greenery-mgwr-uhi-v2.0-jisrs.zip` (in this folder).
+3. Copy the metadata fields from `.zenodo.json` (Title, Creator: Mohamed Mohamed Ouda,
+   Affiliation: King Khalid University, License: MIT, Version: 2.0.0).
+4. Click "Publish" to mint the final Zenodo DOI.
+
+Final Step after Minting DOI:
+Paste the minted DOI (e.g., `https://doi.org/10.5281/zenodo.XXXXXXX`) into the
+Data Availability section of `01_Title_Page.docx` and `02_Manuscript_Main_Named.docx`
+prior to Editorial Manager upload.
